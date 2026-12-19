@@ -1,16 +1,16 @@
 <!DOCTYPE html>
-<html lang="en" data-crop="apple">
+<html lang="en" data-crop="tomato">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Orchard robot app</title>
-<meta name="claude:search" content="A simple white mobile app for farmers who work with a fruit-picking robot. Choose a language and a crop (apples, pears, oranges, peaches or cherries), then see an orchard map of lanes and trees colored by ripeness, tap into a lane, a single tree and a fruit problem, run a robot check-up with step-by-step fixes, request a technician visit, see the robot's battery plan with auto charging, add your own fruit with its harvest season and checking schedule, and see how the robot's picking improves. Minimal, rounded and playful, like a friendly harvest tracker or field dashboard.">
+<meta name="claude:search" content="A simple white mobile app for farmers who work with a fruit-picking robot. Choose a language, a crop (mini tomatoes in a greenhouse, apples, pears, oranges, peaches or cherries) and who you are (manager, supervisor or part-time worker), then see an orchard map of lanes and trees colored by ripeness, tap into a lane, a single tree and a fruit problem, follow a check round of ripe fruit the robot missed, run a robot check-up with step-by-step fixes, compare plans from a paid trial to seasonal rental, membership or buying, request a technician visit, see the robot's battery plan with auto charging, add your own fruit with its harvest season and checking schedule, and see how the robot's picking improves. Minimal, rounded and playful, like a friendly harvest tracker or field dashboard.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&family=M+PLUS+Rounded+1c:wght@500;700;800&display=swap">
 <style>
 :root{color-scheme:light;--bg:#fff;--ink:#1f2622;--ink2:#5d6762;--mute:#98a29d;--line:#edf0ee;--soft:#f6f8f7;--r:#E5483B;--s:#F2B23A;--l:#86BC4B;--p:#E3E7E5;--ok:#2FB46E;--warn:#E5483B;--fixc:#E99A00;--spring:cubic-bezier(.3,1.5,.5,1);--ease:cubic-bezier(.45,0,.25,1)}
-[data-crop=apple]{--acc:#E5483B;--accd:#B8352B;--accs:#FDEDEB}[data-crop=pear]{--acc:#6E9C1E;--accd:#527716;--accs:#F1F7E3}[data-crop=orange]{--acc:#EC7414;--accd:#B9570B;--accs:#FEF1E5}[data-crop=peach]{--acc:#E8664A;--accd:#B94B33;--accs:#FDEEEA}[data-crop=cherry]{--acc:#C21E4E;--accd:#93163A;--accs:#FBE8EE}
+[data-crop=tomato]{--acc:#E2402F;--accd:#B02E20;--accs:#FDECEA}[data-crop=apple]{--acc:#E5483B;--accd:#B8352B;--accs:#FDEDEB}[data-crop=pear]{--acc:#6E9C1E;--accd:#527716;--accs:#F1F7E3}[data-crop=orange]{--acc:#EC7414;--accd:#B9570B;--accs:#FEF1E5}[data-crop=peach]{--acc:#E8664A;--accd:#B94B33;--accs:#FDEEEA}[data-crop=cherry]{--acc:#C21E4E;--accd:#93163A;--accs:#FBE8EE}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:600 17px/1.5 Nunito,"M PLUS Rounded 1c",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
@@ -33,16 +33,15 @@ header .wrap{display:flex;align-items:center;gap:10px;padding-block:12px}
 .chip:hover{transform:translateY(-2px);background:var(--accs)}.chip:active{transform:scale(.95)}
 .chip svg.f{width:30px;height:30px}.chip.lc{padding:0 14px}
 .chip .cv{width:14px;height:14px;opacity:.5}
-@media(max-width:480px){.chip .nm{display:none}.chip{padding-right:10px}}
+@media(max-width:420px){.chip .nm{display:none}.chip{padding-right:10px}}
 .demo{color:var(--mute);font-size:14px;padding-bottom:8px}
 </style>
 <header>
  <div class="wrap">
-  <div class="logo"><span class="mk" id="logomk"></span><span>Orchard</span></div>
+  <div class="logo"><span class="mk" id="logomk"></span><span>Orchard</span><span class="pill" id="demo" style="font-size:12px;padding:3px 10px;letter-spacing:0"></span></div>
   <button class="chip" id="cropbtn" type="button"></button>
-  <button class="chip lc" id="langbtn" type="button"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><span id="langcode">EN</span></button>
+  <button class="chip lc" id="acctbtn" type="button"></button>
  </div>
- <div class="wrap demo" id="demo"></div>
 </header>
 
 <style>
@@ -81,13 +80,17 @@ main{padding-top:8px;padding-bottom:130px}
 .li b{display:block}
 .g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
 h2.sec{font-size:22px;margin:28px 0 12px}
+.prog{height:14px;border-radius:99px;background:var(--soft);overflow:hidden;margin-top:6px}.prog i{display:block;height:100%;border-radius:99px;background:var(--acc)}
+.dot.m,.dots i.m{background:#fff;box-shadow:inset 0 0 0 3px var(--acc)}
+.ri2{width:48px;height:48px;border-radius:16px;background:var(--accs);color:var(--acc);display:grid;place-items:center;flex:none}
+.heat{background:#FFF8E6;border-color:transparent;display:flex;gap:14px;align-items:center}
 .bt{width:26px;height:40px;border-radius:8px;box-shadow:inset 0 0 0 2.5px var(--ink2);position:relative;display:flex;align-items:flex-end;padding:4px;flex:none;margin-top:4px}.bt::before{content:"";position:absolute;top:-5px;left:8px;width:10px;height:4px;border-radius:2px;background:var(--ink2)}.bt i{display:block;width:100%;border-radius:3px;background:var(--s)}
 </style>
 <main id="main" class="wrap"></main>
 
 <style>
 nav{position:fixed;left:0;right:0;bottom:0;z-index:6;background:rgba(255,255,255,.94);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:2px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
-nav .wrap{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:end;max-width:640px}
+nav .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:end;max-width:560px}
 nav button{min-height:66px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:13px;font-weight:800;color:var(--mute);text-align:center}
 nav .ib{width:52px;height:32px;border-radius:99px;display:grid;place-items:center;transition:background .3s,transform .4s var(--spring)}
 nav button[aria-current=page]{color:var(--ink)}nav button[aria-current=page] .ib{background:var(--accs);color:var(--acc);transform:scale(1.06)}
@@ -152,7 +155,17 @@ vTitle:"Ask for a technician visit",vSub:"This can't be fixed from the app. Tell
 phTitle:"Take a photo",phWhat:"What is in the photo?",phFruit:"A fruit problem",phRobot:"The robot",phOpen:"Tap to open the camera",phAgain:"Tap to take it again",phKind:"What kind of problem?",phLane:"Lane",phTree:"Tree number",phNote:"Short note (optional)",save:"Save photo",phNeed:"Take a photo first.",phSaved:"Photo saved. Thank you, this helps the robot learn.",phRobotSaved:"Robot photo saved. It will be added to visit requests.",
 lnTitle:"The robot is learning",lnBig:"of fruit picked right the first time",lnUp:"Up {n} points since {m}",goal:"Goal {n}%",lnSpot:"How well it spots problems",lnTeam:"Photos from your team",lnWeek:"{n} this week",lnHow:"Every photo your team takes shows the robot a new example. It uses them to spot problems sooner and pick more carefully.",sample:"Sample numbers",
 liAcc:"spotted correctly",liPhotos:"Photos received",liNeed:"Photos still needed",liNeedV:"about {n} more",liMix:"Often mixed up with",tapRow:"Tap a problem to see more",addFruit:"Add your fruit",editCrop:"Edit details",afTitle:"Add your fruit",afEdit:"Edit fruit details",afName:"Fruit name",afVar:"Variety (optional)",afColor:"Color",afShape:"Shape",shRound:"Round",shPear:"Pear shape",shSmall:"Small, in pairs",shOval:"Long",colRed:"Red",colOrange:"Orange",colYellow:"Yellow",colGreen:"Green",colPurple:"Purple",colPink:"Pink",afSeason:"Harvest season",afFrom:"From",afTo:"To",afMethod:"How is it picked?",mTwist:"Lift and twist",mCut:"Cut the stem",mStem:"Pick with the stem",mShake:"Shake the branch",mTwistD:"The robot holds the fruit gently, lifts it and twists. Ripe fruit comes off easily.",mCutD:"The robot holds the fruit and cuts the stem with small scissors. This keeps the skin safe.",mStemD:"The robot picks the fruit with its stem still on. It stays fresh longer.",mShakeD:"The robot shakes the branch softly. Ripe fruit falls into a net below.",afEvery:"How often should the trees be checked?",everyN:"Every {n} days",every1:"Every day",afSize:"Size of the field",afLanes:"Lanes",afTrees:"Trees in each lane",afNote:"Notes for your team (optional)",afSave:"Save fruit",afSaveEd:"Save details",afNeed:"Write the fruit name.",afSaved:"{n} added. Your robot will start learning this fruit.",afUpd:"Details saved.",myField:"Your field",ciTitle:"About this crop",ciSeason:"Harvest season",inSeason:"In season now",outSeason:"Next season starts in {m}",ciHow:"How the robot picks it",ciCheck:"Checking the trees",nextCheck:"Next check: {d}",dueToday:"Check the trees today",lastChk:"Last check: {d}",chkToday:"I checked today",chkT:"Next check: {d}",ciNotes:"Notes",range:"{a} to {b}",fewer:"Fewer",more:"More",
-planTitle:"Today's robot plan",planSub:"Made by the robot's AI from the battery, the ripe fruit and what is left to pick.",planCard:"Robot plan",planCardV:"Picking until {t}, then it charges by itself",autoCh:"Auto charge",autoChD:"When the battery is low, the robot drives back to the charger by itself, then comes back and keeps picking.",autoOff:"Auto charge is off. The robot will stop when the battery is empty, and someone must bring it to the charger.",fullCh:"One full charge works for about 6 hours.",chgTime:"Charging takes about 1 h 30 min.",blkPick:"Picking",blkGo:"Going to charge",blkChg:"Charging",blkBack:"Back to picking",blkDone:"Field finished",blkStop:"Stops: battery empty",aboutTrees:"about {n} trees, lanes {a} to {b}",aboutTrees1:"about {n} trees, lane {a}",finishAt:"At this speed, the whole field is finished around {t}.",batLevel:"Battery over the next hours",seePlan:"See today's plan",rBattery:"{p}% left. It will go back to charge by itself at {t}.",rBatteryOff:"{p}% left. Auto charge is off.",rdTimeV:"about {h} h {m} min",rdFull:"Full charge lasts",rdAuto:"Auto charge",on:"On",off:"Off",hours:"{n} h"},
+planTitle:"Today's robot plan",planSub:"Made by the robot's AI from the battery, the ripe fruit and what is left to pick.",planCard:"Robot plan",planCardV:"Picking until {t}, then it charges by itself",autoCh:"Auto charge",autoChD:"When the battery is low, the robot drives back to the charger by itself, then comes back and keeps picking.",autoOff:"Auto charge is off. The robot will stop when the battery is empty, and someone must bring it to the charger.",fullCh:"One full charge works for about 6 hours.",chgTime:"Charging takes about 1 h 30 min.",blkPick:"Picking",blkGo:"Going to charge",blkChg:"Charging",blkBack:"Back to picking",blkDone:"Field finished",blkStop:"Stops: battery empty",aboutTrees:"about {n} trees, lanes {a} to {b}",aboutTrees1:"about {n} trees, lane {a}",finishAt:"At this speed, the whole field is finished around {t}.",batLevel:"Battery over the next hours",seePlan:"See today's plan",rBattery:"{p}% left. It will go back to charge by itself at {t}.",rBatteryOff:"{p}% left. Auto charge is off.",rdTimeV:"about {h} h {m} min",rdFull:"Full charge lasts",rdAuto:"Auto charge",on:"On",off:"Off",hours:"{n} h",signTitle:"Sign in",signAs:"You are signing in as: {r}",staffId:"Staff ID",signBtn:"Sign in",signDemo:"Demo: any ID works. In the real app, managers also use a password.",needId:"Write your staff ID.",acctTitle:"Account",signedAs:"Signed in as {id}",switchUser:"Switch user",langRow:"Language",cropRow:"Crop",demoS:"Demo",acctBtn:"Account",teachPhoto:"Take a photo to teach the robot",roleTitle:"Who is using the app?",roleSub:"Each person sees what they need. You can switch any time at the top.",rMgr:"Manager or owner",rMgrD:"See the whole farm, the harvest, costs and savings, from anywhere.",rSup:"Field supervisor",rSupD:"Plan the harvest, watch the robot and fix problems.",rWrk:"Part-time worker",rWrkD:"Your check round and simple daily tasks.",changeRole:"Change who is using the app",rMgrS:"Manager",rSupS:"Supervisor",rWrkS:"Worker",
+roundTitle:"Check round",roundSub:"Ripe fruit the robot left behind. Go straight to these spots, no need to walk every lane.",roundSub_g:"Ripe fruit the robot left behind. Go straight to these spots, no need to walk every row.",roundCard:"Today's check round",spotsN:"{n} spots, about {f} fruit",roundTime:"about {m} min",rHidden:"Hidden behind leaves",rUnsure:"The robot wasn't sure it was ripe",rReach:"Too hard for the robot to reach",level:"level {n}",markPicked:"Picked",undo:"Undo",roundDone:"All done. Thank you!",roundLeft:"{a} of {b} done",startRound:"Start check round",kM:"Left for people",spotsHere:"Fruit left for people",
+goodMorning:"Good morning",goodAfternoon:"Good afternoon",goodEvening:"Good evening",heatTitle:"Hot days",heatTxt:"On hot days, stay out of the field from 11:00 to 14:00. The robot picks in those hours, and you can follow up after.",heatTxt_g:"On hot days, stay out of the greenhouse from 11:00 to 14:00. The robot picks in those hours, and you can follow up after.",
+tmrTitle:"Tomorrow",tmrYes:"About {n} spots to check. Come in at 9:00. It takes about {m} min.",tmrNo:"Almost nothing to check tomorrow. You can stay home.",robotNow:"Robot now",nowPick:"Picking",nowChg:"Charging",untilT:"until {t}",
+planCardC:"Charging until {t}, then it goes back to picking",rBatteryC:"Charging: {p}%. Back to picking at {t}.",blkRound:"People: check round",blkHeat:"Too hot for people",planPower:"It charges only as much as the next job needs, so no power is wasted.",chgTime:"Charging takes about 3 hours.",
+mgrTitle:"Farm overview",mgrPicked:"Fruit picked by the robot today",mgrHours:"Worker time saved today",mgrHoursV:"about {n} h",mgrNight:"Picked at night and in the heat",mgrNightV:"{a} h of its {b} h a day",mgrPlan:"Your plan",mgrPlanV:"Membership, paid yearly",seePlans:"See plans and prices",trialRep:"Trial report",trialRepV:"What the robot did in your 4-week trial",
+plansTitle:"Plans and prices",plansSub:"Use the robot without paying a lot at once. Start small, then choose what fits.",pTrial:"Paid trial",pTrialD:"Try it in a small part of your farm for 1 month. We set it up, teach your team, and give you a report.",pRent:"Seasonal rental",pRentD:"Only for your busy season. Send it back when the peak is over.",pMem:"Membership",pMemD:"Everything included: the robot, the app, repairs, visits and updates. Pay monthly or yearly.",pBuy:"Buy the robot",pBuyD:"For big farms. Government subsidies can pay part of it. Add a care plan for repairs.",perMonth:"/ month",perYear:"/ year",oneTime:"one time",current:"Your plan",askPlan:"Ask about this plan",askT:"Request saved. We'll contact you about this plan.",samplePrices:"Sample prices for the demo.",minMonths:"at least 2 months",subsidy:"before subsidy",priceBuy:"¥2–5 million",
+repTitle:"Trial report",repSub:"2 rows, 4 weeks. Sample numbers.",repFruit:"Fruit picked by the robot",repHours:"Worker time saved",repNight:"Hours worked at night and in the heat",repFound:"Ripe fruit picked by the robot",repFoundV:"{a}% at the start, {b}% at the end",repIssues:"Problems found early",repNext:"Next step",repNextD:"Keep going with a membership or a seasonal rental.",
+lnBig:"of ripe fruit picked by the robot",lnRound:"Your check round is getting shorter",lnRoundV:"{a} min in {m}, {b} min now",lnMore:"The more you use it, the better it gets: the robot picks more, and your check round gets shorter.",teach:"Teach the robot",teachSub:"What a ripe fruit looks like on your farm. The robot uses this to decide what to pick.",stUnripe:"Not ripe",stTurning:"Turning",stRipe:"Ripe, pick it",sizeCm:"about {n} cm",afSize2:"Size of a ripe fruit (cm)",afGrow:"Where does it grow?",gTree:"On trees",gGh:"Plants in a greenhouse",
+aboutTrees:"about {n} fruit, lanes {a} to {b}",aboutTrees1:"about {n} fruit, lane {a}",
+lane_g:"Row {n}",tree_g:"Plant {n}",where_g:"Row {l}, plant {t}",laneTrees_g:"{n} plants",trees_g:"Plants",tapTree_g:"Tap a plant to see its fruit",onTree_g:"Fruit on this plant",probsTree_g:"Problems on this plant",noneTree_g:"No problems on this plant.",photoTree_g:"Take a photo of this plant",prevTree_g:"Previous plant",nextTree_g:"Next plant",ripeLeft_g:"Ripe plants left",prRipeV_g:"{n} ripe plants",phTree_g:"Plant number",phLane_g:"Row",map_g:"Greenhouse map",tapLane_g:"Tap a row to look inside",lanesDone_g:"{a} of {b} rows finished",prByLane_g:"Picked in each row",probsHere_g:"Problems in this row",noneHere_g:"No problems found in this row.",eta_g:"The robot reaches the end of this row in about {m} minutes.",pickNext_g:"Pick next: row {n}",aboutTrees_g:"about {n} fruit, rows {a} to {b}",aboutTrees1_g:"about {n} fruit, row {a}"},
 ja:{name:"日本語",demo:"サンプルデータのデモです。まだロボットにはつながっていません。",langTitle:"言語を選んでください",langSub:"あとから画面の上で変更できます。",cropTitle:"何を収穫していますか？",cropSub:"作物は画面の上からいつでも切り替えられます。",changeLang:"言語を変更",changeCrop:"作物を変更",
 tField:"畑",tProb:"問題",tPhoto:"写真",tRobot:"ロボット",tLearn:"学習",back:"戻る",
 harvested:"畑の収穫が完了",lanesDone:"{b}列中{a}列が完了",ripeLeft:"熟した木の残り",pickNext:"次は{n}列目",pickNextWhy:"いま熟した実がいちばん多い列です。",
@@ -176,7 +189,17 @@ vTitle:"技術者の訪問を依頼",vSub:"これはアプリでは直せませ�
 phTitle:"写真を撮る",phWhat:"何の写真ですか？",phFruit:"果実の問題",phRobot:"ロボット",phOpen:"タップしてカメラを開く",phAgain:"タップして撮り直す",phKind:"どんな問題ですか？",phLane:"列",phTree:"木の番号",phNote:"ひとことメモ（任意）",save:"写真を保存",phNeed:"先に写真を撮ってください。",phSaved:"写真を保存しました。ロボットの学習に役立ちます。",phRobotSaved:"ロボットの写真を保存しました。訪問の依頼に添付されます。",
 lnTitle:"ロボットは学んでいます",lnBig:"の実を1回で正しく収穫",lnUp:"{m}から{n}ポイント向上",goal:"目標{n}%",lnSpot:"問題を見つける力",lnTeam:"チームからの写真",lnWeek:"今週{n}枚",lnHow:"みなさんが撮った写真は、ロボットにとって新しい手本になります。問題を早く見つけ、ていねいに収穫できるようになります。",sample:"サンプルの数値",
 liAcc:"正しく見つけた割合",liPhotos:"届いた写真",liNeed:"あと必要な写真",liNeedV:"あと約{n}枚",liMix:"よく間違えるもの",tapRow:"問題をタップすると詳しく見られます",addFruit:"果物を追加",editCrop:"詳細を編集",afTitle:"果物を追加",afEdit:"果物の詳細を編集",afName:"果物の名前",afVar:"品種（任意）",afColor:"色",afShape:"形",shRound:"丸い",shPear:"洋なし形",shSmall:"小さくて2つずつ",shOval:"細長い",colRed:"赤",colOrange:"オレンジ",colYellow:"黄色",colGreen:"緑",colPurple:"紫",colPink:"ピンク",afSeason:"収穫の時期",afFrom:"開始",afTo:"終了",afMethod:"どうやって収穫しますか？",mTwist:"持ち上げてひねる",mCut:"枝を切る",mStem:"柄をつけたまま取る",mShake:"枝をゆらす",mTwistD:"ロボットが実をやさしく持ち、持ち上げてひねります。熟した実はかんたんに取れます。",mCutD:"ロボットが実を持ち、小さなハサミで枝を切ります。皮を傷つけません。",mStemD:"ロボットが柄をつけたまま実を取ります。長く新鮮に保てます。",mShakeD:"ロボットが枝をやさしくゆらします。熟した実が下のネットに落ちます。",afEvery:"どのくらいの間隔で木を確認しますか？",everyN:"{n}日ごと",every1:"毎日",afSize:"畑の広さ",afLanes:"列の数",afTrees:"1列の木の数",afNote:"チームへのメモ（任意）",afSave:"果物を保存",afSaveEd:"詳細を保存",afNeed:"果物の名前を書いてください。",afSaved:"{n}を追加しました。ロボットがこの果物を学び始めます。",afUpd:"詳細を保存しました。",myField:"あなたの畑",ciTitle:"この作物について",ciSeason:"収穫の時期",inSeason:"いまが収穫の時期です",outSeason:"次の時期は{m}から",ciHow:"ロボットの収穫のしかた",ciCheck:"木の確認",nextCheck:"次の確認：{d}",dueToday:"今日、木を確認してください",lastChk:"前回の確認：{d}",chkToday:"今日確認しました",chkT:"次の確認：{d}",ciNotes:"メモ",range:"{a}〜{b}",fewer:"減らす",more:"増やす",
-planTitle:"今日のロボットの予定",planSub:"バッテリー、熟した実、残りの木をもとに、ロボットのAIが作りました。",planCard:"ロボットの予定",planCardV:"{t}まで収穫し、そのあと自分で充電します",autoCh:"自動充電",autoChD:"バッテリーが少なくなると、ロボットが自分で充電器に戻り、充電後また収穫を続けます。",autoOff:"自動充電がオフです。バッテリーが切れるとロボットは止まり、だれかが充電器まで運ぶ必要があります。",fullCh:"1回の満充電で約6時間動きます。",chgTime:"充電には約1時間30分かかります。",blkPick:"収穫",blkGo:"充電に向かう",blkChg:"充電中",blkBack:"収穫に戻る",blkDone:"畑の収穫が完了",blkStop:"停止（バッテリー切れ）",aboutTrees:"約{n}本（{a}〜{b}列目）",aboutTrees1:"約{n}本（{a}列目）",finishAt:"このペースだと、畑全体は{t}ごろに終わります。",batLevel:"これからのバッテリー",seePlan:"今日の予定を見る",rBattery:"残り{p}%。{t}に自分で充電に向かいます。",rBatteryOff:"残り{p}%。自動充電がオフです。",rdTimeV:"約{h}時間{m}分",rdFull:"満充電で動ける時間",rdAuto:"自動充電",on:"オン",off:"オフ",hours:"{n}時間"},
+planTitle:"今日のロボットの予定",planSub:"バッテリー、熟した実、残りの木をもとに、ロボットのAIが作りました。",planCard:"ロボットの予定",planCardV:"{t}まで収穫し、そのあと自分で充電します",autoCh:"自動充電",autoChD:"バッテリーが少なくなると、ロボットが自分で充電器に戻り、充電後また収穫を続けます。",autoOff:"自動充電がオフです。バッテリーが切れるとロボットは止まり、だれかが充電器まで運ぶ必要があります。",fullCh:"1回の満充電で約6時間動きます。",chgTime:"充電には約1時間30分かかります。",blkPick:"収穫",blkGo:"充電に向かう",blkChg:"充電中",blkBack:"収穫に戻る",blkDone:"畑の収穫が完了",blkStop:"停止（バッテリー切れ）",aboutTrees:"約{n}本（{a}〜{b}列目）",aboutTrees1:"約{n}本（{a}列目）",finishAt:"このペースだと、畑全体は{t}ごろに終わります。",batLevel:"これからのバッテリー",seePlan:"今日の予定を見る",rBattery:"残り{p}%。{t}に自分で充電に向かいます。",rBatteryOff:"残り{p}%。自動充電がオフです。",rdTimeV:"約{h}時間{m}分",rdFull:"満充電で動ける時間",rdAuto:"自動充電",on:"オン",off:"オフ",hours:"{n}時間",signTitle:"サインイン",signAs:"{r}としてサインインします",staffId:"スタッフID",signBtn:"サインイン",signDemo:"デモなので、どのIDでも入れます。本番では、経営者はパスワードも使います。",needId:"スタッフIDを入力してください。",acctTitle:"アカウント",signedAs:"{id}でサインイン中",switchUser:"使う人を切り替える",langRow:"言語",cropRow:"作物",demoS:"デモ",acctBtn:"アカウント",teachPhoto:"写真を撮ってロボットに教える",roleTitle:"だれが使いますか？",roleSub:"それぞれに必要な情報だけを表示します。画面の上からいつでも切り替えられます。",rMgr:"経営者・オーナー",rMgrD:"どこからでも、畑全体、収穫、費用と節約がわかります。",rSup:"現場の責任者",rSupD:"収穫の計画、ロボットの確認、問題の対応。",rWrk:"パートさん",rWrkD:"見回りと、かんたんな毎日の作業。",changeRole:"使う人を切り替える",rMgrS:"経営者",rSupS:"責任者",rWrkS:"パート",
+roundTitle:"見回り",roundSub:"ロボットが残した熟した実です。全部の列を歩かなくても、ここだけ行けば大丈夫です。",roundCard:"今日の見回り",spotsN:"{n}か所・約{f}個",roundTime:"約{m}分",rHidden:"葉のかげに隠れていた",rUnsure:"熟しているかロボットが迷った",rReach:"ロボットの手が届かない",level:"{n}段目",markPicked:"取りました",undo:"元に戻す",roundDone:"全部終わりました。おつかれさまでした！",roundLeft:"{b}か所中{a}か所完了",startRound:"見回りを始める",kM:"人が取る実",spotsHere:"人が取る実",
+goodMorning:"おはようございます",goodAfternoon:"こんにちは",goodEvening:"こんばんは",heatTitle:"暑い日",heatTxt:"暑い日は11時から14時まで畑に入らないでください。その時間はロボットが収穫し、そのあとにみなさんが続きをします。",heatTxt_g:"暑い日は11時から14時までハウスに入らないでください。その時間はロボットが収穫し、そのあとにみなさんが続きをします。",
+tmrTitle:"明日",tmrYes:"見回りは約{n}か所。9時に来てください。約{m}分かかります。",tmrNo:"明日はほとんど見回りがありません。お休みで大丈夫です。",robotNow:"いまのロボット",nowPick:"収穫中",nowChg:"充電中",untilT:"{t}まで",
+planCardC:"{t}まで充電し、そのあと収穫に戻ります",rBatteryC:"充電中：{p}%。{t}に収穫に戻ります。",blkRound:"人：見回り",blkHeat:"人には暑すぎる時間",planPower:"次の作業に必要な分だけ充電するので、電気をむだにしません。",chgTime:"充電には約3時間かかります。",
+mgrTitle:"農場の全体",mgrPicked:"今日ロボットが収穫した実",mgrHours:"今日節約できた作業時間",mgrHoursV:"約{n}時間",mgrNight:"夜と暑い時間に収穫",mgrNightV:"1日{b}時間のうち{a}時間",mgrPlan:"ご契約のプラン",mgrPlanV:"メンバーシップ（年払い）",seePlans:"プランと料金を見る",trialRep:"お試しのレポート",trialRepV:"4週間のお試しでロボットがしたこと",
+plansTitle:"プランと料金",plansSub:"一度に大きなお金を払わずにロボットを使えます。小さく始めて、合うものを選んでください。",pTrial:"有料お試し",pTrialD:"畑の一部で1か月試せます。設置、使い方の説明、レポートまでおこないます。",pRent:"季節レンタル",pRentD:"忙しい時期だけ。ピークが終わったら返せます。",pMem:"メンバーシップ",pMemD:"ロボット、アプリ、修理、訪問、更新がすべて込み。月払いか年払い。",pBuy:"ロボットを買う",pBuyD:"大きな農場向け。国の補助金で一部をまかなえます。修理のためのケアプランも付けられます。",perMonth:"／月",perYear:"／年",oneTime:"1回払い",current:"ご契約中",askPlan:"このプランについて聞く",askT:"受け付けました。このプランについてご連絡します。",samplePrices:"デモ用のサンプル料金です。",minMonths:"2か月から",subsidy:"補助金を使う前",priceBuy:"200万〜500万円",
+repTitle:"お試しのレポート",repSub:"2列・4週間。サンプルの数値です。",repFruit:"ロボットが収穫した実",repHours:"節約できた作業時間",repNight:"夜と暑い時間に働いた時間",repFound:"ロボットが取った熟した実",repFoundV:"はじめ{a}%、最後{b}%",repIssues:"早く見つけた問題",repNext:"次の一歩",repNextD:"メンバーシップか季節レンタルで続けられます。",
+lnBig:"の熟した実をロボットが収穫",lnRound:"見回りの時間が短くなっています",lnRoundV:"{m}は{a}分、いまは{b}分",lnMore:"使うほど良くなります。ロボットが取る実が増え、見回りが短くなります。",teach:"ロボットに教える",teachSub:"あなたの畑での熟した実の見た目です。ロボットはこれを見て、取るかどうかを決めます。",stUnripe:"まだ早い",stTurning:"色づき中",stRipe:"熟した・取る",sizeCm:"約{n} cm",afSize2:"熟した実の大きさ（cm）",afGrow:"どこで育てますか？",gTree:"木",gGh:"ハウスの株",
+aboutTrees:"約{n}個（{a}〜{b}列目）",aboutTrees1:"約{n}個（{a}列目）",
+tree_g:"{n}番の株",where_g:"{l}列目・{t}番の株",laneTrees_g:"{n}株",trees_g:"株",tapTree_g:"株をタップすると実が見られます",onTree_g:"この株の実",probsTree_g:"この株の問題",noneTree_g:"この株に問題はありません。",photoTree_g:"この株の写真を撮る",prevTree_g:"前の株",nextTree_g:"次の株",ripeLeft_g:"熟した株の残り",prRipeV_g:"熟した株{n}",phTree_g:"株の番号",map_g:"ハウスの地図"},
 es:{name:"Español",demo:"Demo con datos de ejemplo. Todavía no está conectada a un robot.",langTitle:"Elige tu idioma",langSub:"Puedes cambiarlo después arriba en la pantalla.",cropTitle:"¿Qué estás cosechando?",cropSub:"Puedes cambiar de cultivo cuando quieras desde arriba.",changeLang:"Cambiar idioma",changeCrop:"Cambiar cultivo",
 tField:"Campo",tProb:"Problemas",tPhoto:"Foto",tRobot:"Robot",tLearn:"Aprendizaje",back:"Atrás",
 harvested:"del campo cosechado",lanesDone:"{a} de {b} hileras terminadas",ripeLeft:"Árboles maduros pendientes",pickNext:"Cosecha ahora: hilera {n}",pickNextWhy:"Es la que tiene más fruta madura en este momento.",
@@ -200,7 +223,17 @@ vTitle:"Pedir visita de un técnico",vSub:"Esto no se arregla desde la app. Cué
 phTitle:"Tomar una foto",phWhat:"¿Qué hay en la foto?",phFruit:"Un problema en la fruta",phRobot:"El robot",phOpen:"Toca para abrir la cámara",phAgain:"Toca para tomarla otra vez",phKind:"¿Qué tipo de problema?",phLane:"Hilera",phTree:"Número de árbol",phNote:"Nota corta (opcional)",save:"Guardar foto",phNeed:"Primero toma una foto.",phSaved:"Foto guardada. Gracias, esto ayuda al robot a aprender.",phRobotSaved:"Foto del robot guardada. Se añadirá a las visitas pedidas.",
 lnTitle:"El robot está aprendiendo",lnBig:"de la fruta cosechada bien al primer intento",lnUp:"{n} puntos más que en {m}",goal:"Meta {n}%",lnSpot:"Qué tan bien detecta problemas",lnTeam:"Fotos de tu equipo",lnWeek:"{n} esta semana",lnHow:"Cada foto de tu equipo le muestra al robot un ejemplo nuevo. Así detecta problemas antes y cosecha con más cuidado.",sample:"Números de ejemplo",
 liAcc:"detectado bien",liPhotos:"Fotos recibidas",liNeed:"Fotos que faltan",liNeedV:"unas {n} más",liMix:"Se confunde a menudo con",tapRow:"Toca un problema para ver más",addFruit:"Agregar tu fruta",editCrop:"Editar detalles",afTitle:"Agregar tu fruta",afEdit:"Editar detalles de la fruta",afName:"Nombre de la fruta",afVar:"Variedad (opcional)",afColor:"Color",afShape:"Forma",shRound:"Redonda",shPear:"Forma de pera",shSmall:"Pequeña, en pares",shOval:"Alargada",colRed:"Rojo",colOrange:"Naranja",colYellow:"Amarillo",colGreen:"Verde",colPurple:"Morado",colPink:"Rosa",afSeason:"Temporada de cosecha",afFrom:"Desde",afTo:"Hasta",afMethod:"¿Cómo se cosecha?",mTwist:"Levantar y girar",mCut:"Cortar el tallo",mStem:"Con el tallo",mShake:"Sacudir la rama",mTwistD:"El robot sostiene la fruta con cuidado, la levanta y la gira. La fruta madura sale fácil.",mCutD:"El robot sostiene la fruta y corta el tallo con unas tijeras pequeñas. Así no daña la piel.",mStemD:"El robot cosecha la fruta con el tallo puesto. Se mantiene fresca por más tiempo.",mShakeD:"El robot sacude la rama con suavidad. La fruta madura cae en una red abajo.",afEvery:"¿Cada cuánto hay que revisar los árboles?",everyN:"Cada {n} días",every1:"Todos los días",afSize:"Tamaño del campo",afLanes:"Hileras",afTrees:"Árboles por hilera",afNote:"Notas para tu equipo (opcional)",afSave:"Guardar fruta",afSaveEd:"Guardar detalles",afNeed:"Escribe el nombre de la fruta.",afSaved:"Listo: se agregó {n}. Tu robot empezará a aprender esta fruta.",afUpd:"Detalles guardados.",myField:"Tu campo",ciTitle:"Sobre este cultivo",ciSeason:"Temporada de cosecha",inSeason:"Ahora es temporada",outSeason:"La próxima temporada empieza en {m}",ciHow:"Cómo cosecha el robot",ciCheck:"Revisar los árboles",nextCheck:"Próxima revisión: {d}",dueToday:"Revisa los árboles hoy",lastChk:"Última revisión: {d}",chkToday:"Los revisé hoy",chkT:"Próxima revisión: {d}",ciNotes:"Notas",range:"{a} a {b}",fewer:"Menos",more:"Más",
-planTitle:"Plan del robot para hoy",planSub:"Lo hizo la IA del robot según la batería, la fruta madura y lo que falta cosechar.",planCard:"Plan del robot",planCardV:"Cosecha hasta las {t} y luego se carga solo",autoCh:"Carga automática",autoChD:"Cuando la batería está baja, el robot vuelve solo al cargador y luego regresa a seguir cosechando.",autoOff:"La carga automática está apagada. El robot se detendrá cuando se acabe la batería y alguien tendrá que llevarlo al cargador.",fullCh:"Una carga completa dura unas 6 horas.",chgTime:"Cargar tarda unos 1 h 30 min.",blkPick:"Cosechando",blkGo:"Va a cargarse",blkChg:"Cargando",blkBack:"Vuelve a cosechar",blkDone:"Campo terminado",blkStop:"Se detiene: batería vacía",aboutTrees:"unos {n} árboles, hileras {a} a {b}",aboutTrees1:"unos {n} árboles, hilera {a}",finishAt:"A este ritmo, todo el campo estará listo cerca de {t}.",batLevel:"Batería en las próximas horas",seePlan:"Ver el plan de hoy",rBattery:"Queda {p}%. Irá a cargarse solo a las {t}.",rBatteryOff:"Queda {p}%. La carga automática está apagada.",rdTimeV:"unas {h} h {m} min",rdFull:"Una carga completa dura",rdAuto:"Carga automática",on:"Encendida",off:"Apagada",hours:"{n} h"},
+planTitle:"Plan del robot para hoy",planSub:"Lo hizo la IA del robot según la batería, la fruta madura y lo que falta cosechar.",planCard:"Plan del robot",planCardV:"Cosecha hasta las {t} y luego se carga solo",autoCh:"Carga automática",autoChD:"Cuando la batería está baja, el robot vuelve solo al cargador y luego regresa a seguir cosechando.",autoOff:"La carga automática está apagada. El robot se detendrá cuando se acabe la batería y alguien tendrá que llevarlo al cargador.",fullCh:"Una carga completa dura unas 6 horas.",chgTime:"Cargar tarda unos 1 h 30 min.",blkPick:"Cosechando",blkGo:"Va a cargarse",blkChg:"Cargando",blkBack:"Vuelve a cosechar",blkDone:"Campo terminado",blkStop:"Se detiene: batería vacía",aboutTrees:"unos {n} árboles, hileras {a} a {b}",aboutTrees1:"unos {n} árboles, hilera {a}",finishAt:"A este ritmo, todo el campo estará listo cerca de {t}.",batLevel:"Batería en las próximas horas",seePlan:"Ver el plan de hoy",rBattery:"Queda {p}%. Irá a cargarse solo a las {t}.",rBatteryOff:"Queda {p}%. La carga automática está apagada.",rdTimeV:"unas {h} h {m} min",rdFull:"Una carga completa dura",rdAuto:"Carga automática",on:"Encendida",off:"Apagada",hours:"{n} h",signTitle:"Iniciar sesión",signAs:"Vas a entrar como: {r}",staffId:"ID de personal",signBtn:"Entrar",signDemo:"Demo: cualquier ID funciona. En la app real, los gerentes también usan una contraseña.",needId:"Escribe tu ID de personal.",acctTitle:"Cuenta",signedAs:"Sesión iniciada como {id}",switchUser:"Cambiar de usuario",langRow:"Idioma",cropRow:"Cultivo",demoS:"Demo",acctBtn:"Cuenta",teachPhoto:"Tomar foto para enseñar al robot",roleTitle:"¿Quién usa la app?",roleSub:"Cada persona ve lo que necesita. Puedes cambiarlo arriba cuando quieras.",rMgr:"Gerente o dueño",rMgrD:"Ve todo el campo, la cosecha, los costos y el ahorro, desde cualquier lugar.",rSup:"Encargado de campo",rSupD:"Planea la cosecha, vigila el robot y resuelve problemas.",rWrk:"Trabajador de medio tiempo",rWrkD:"Tu ronda de revisión y tareas diarias sencillas.",changeRole:"Cambiar quién usa la app",rMgrS:"Gerente",rSupS:"Encargado",rWrkS:"Trabajador",
+roundTitle:"Ronda de revisión",roundSub:"Fruta madura que el robot dejó. Ve directo a estos lugares, sin recorrer todas las hileras.",roundSub_g:"Fruta madura que el robot dejó. Ve directo a estos lugares, sin recorrer todas las filas.",roundCard:"Ronda de hoy",spotsN:"{n} lugares, unas {f} frutas",roundTime:"unos {m} min",rHidden:"Escondida detrás de las hojas",rUnsure:"El robot no estaba seguro si estaba madura",rReach:"Muy difícil de alcanzar para el robot",level:"nivel {n}",markPicked:"Cosechada",undo:"Deshacer",roundDone:"Todo listo. ¡Gracias!",roundLeft:"{a} de {b} listos",startRound:"Empezar la ronda",kM:"Para cosechar a mano",spotsHere:"Fruta para cosechar a mano",
+goodMorning:"Buenos días",goodAfternoon:"Buenas tardes",goodEvening:"Buenas noches",heatTitle:"Días de calor",heatTxt:"En días de calor, no entres al campo de 11:00 a 14:00. El robot cosecha en esas horas y tú sigues después.",heatTxt_g:"En días de calor, no entres al invernadero de 11:00 a 14:00. El robot cosecha en esas horas y tú sigues después.",
+tmrTitle:"Mañana",tmrYes:"Unos {n} lugares para revisar. Ven a las 9:00. Tarda unos {m} min.",tmrNo:"Mañana casi no hay nada que revisar. Puedes quedarte en casa.",robotNow:"El robot ahora",nowPick:"Cosechando",nowChg:"Cargando",untilT:"hasta las {t}",
+planCardC:"Cargando hasta las {t}, luego vuelve a cosechar",rBatteryC:"Cargando: {p}%. Vuelve a cosechar a las {t}.",blkRound:"Personas: ronda de revisión",blkHeat:"Demasiado calor para las personas",planPower:"Carga solo lo que necesita para el siguiente trabajo, así no desperdicia electricidad.",chgTime:"Cargar tarda unas 3 horas.",
+mgrTitle:"Resumen de la granja",mgrPicked:"Fruta cosechada hoy por el robot",mgrHours:"Tiempo de trabajo ahorrado hoy",mgrHoursV:"unas {n} h",mgrNight:"Cosechado de noche y con calor",mgrNightV:"{a} h de sus {b} h al día",mgrPlan:"Tu plan",mgrPlanV:"Membresía, pago anual",seePlans:"Ver planes y precios",trialRep:"Informe de prueba",trialRepV:"Lo que hizo el robot en tu prueba de 4 semanas",
+plansTitle:"Planes y precios",plansSub:"Usa el robot sin pagar mucho de una vez. Empieza en pequeño y elige lo que te sirva.",pTrial:"Prueba pagada",pTrialD:"Pruébalo en una parte pequeña de tu campo durante 1 mes. Lo instalamos, enseñamos a tu equipo y te damos un informe.",pRent:"Alquiler por temporada",pRentD:"Solo para tu temporada fuerte. Lo devuelves cuando pasa el pico.",pMem:"Membresía",pMemD:"Todo incluido: el robot, la app, reparaciones, visitas y actualizaciones. Pago mensual o anual.",pBuy:"Comprar el robot",pBuyD:"Para granjas grandes. Las ayudas del gobierno pueden pagar una parte. Agrega un plan de cuidado para reparaciones.",perMonth:"/ mes",perYear:"/ año",oneTime:"un solo pago",current:"Tu plan",askPlan:"Preguntar por este plan",askT:"Pedido guardado. Te contactaremos sobre este plan.",samplePrices:"Precios de ejemplo para la demo.",minMonths:"mínimo 2 meses",subsidy:"antes de ayudas",priceBuy:"¥2–5 millones",
+repTitle:"Informe de prueba",repSub:"2 filas, 4 semanas. Números de ejemplo.",repFruit:"Fruta cosechada por el robot",repHours:"Tiempo de trabajo ahorrado",repNight:"Horas trabajadas de noche y con calor",repFound:"Fruta madura cosechada por el robot",repFoundV:"{a}% al inicio, {b}% al final",repIssues:"Problemas encontrados a tiempo",repNext:"Siguiente paso",repNextD:"Sigue con una membresía o un alquiler por temporada.",
+lnBig:"de la fruta madura cosechada por el robot",lnRound:"Tu ronda de revisión es cada vez más corta",lnRoundV:"{a} min en {m}, {b} min ahora",lnMore:"Cuanto más lo usas, mejor funciona: el robot cosecha más y tu ronda es más corta.",teach:"Enseñar al robot",teachSub:"Cómo se ve una fruta madura en tu campo. El robot lo usa para decidir qué cosechar.",stUnripe:"Verde",stTurning:"Cambiando de color",stRipe:"Madura, cosechar",sizeCm:"unos {n} cm",afSize2:"Tamaño de una fruta madura (cm)",afGrow:"¿Dónde crece?",gTree:"En árboles",gGh:"Plantas en invernadero",
+aboutTrees:"unas {n} frutas, hileras {a} a {b}",aboutTrees1:"unas {n} frutas, hilera {a}",
+lane_g:"Fila {n}",tree_g:"Planta {n}",where_g:"Fila {l}, planta {t}",laneTrees_g:"{n} plantas",trees_g:"Plantas",tapTree_g:"Toca una planta para ver su fruta",onTree_g:"Fruta en esta planta",probsTree_g:"Problemas en esta planta",noneTree_g:"No hay problemas en esta planta.",photoTree_g:"Tomar foto de esta planta",prevTree_g:"Planta anterior",nextTree_g:"Planta siguiente",ripeLeft_g:"Plantas maduras pendientes",prRipeV_g:"{n} plantas maduras",phTree_g:"Número de planta",phLane_g:"Fila",map_g:"Mapa del invernadero",tapLane_g:"Toca una fila para ver dentro",lanesDone_g:"{a} de {b} filas terminadas",prByLane_g:"Cosechado en cada fila",probsHere_g:"Problemas en esta fila",noneHere_g:"No hay problemas en esta fila.",eta_g:"El robot llega al final de esta fila en unos {m} minutos.",pickNext_g:"Cosecha ahora: fila {n}",aboutTrees_g:"unas {n} frutas, filas {a} a {b}",aboutTrees1_g:"unas {n} frutas, fila {a}"},
 pt:{name:"Português",demo:"Demonstração com dados de exemplo. Ainda não está ligada a um robô.",langTitle:"Escolha seu idioma",langSub:"Você pode mudar depois no topo da tela.",cropTitle:"O que você está colhendo?",cropSub:"Você pode trocar de cultura quando quiser, no topo da tela.",changeLang:"Mudar idioma",changeCrop:"Mudar cultura",
 tField:"Campo",tProb:"Problemas",tPhoto:"Foto",tRobot:"Robô",tLearn:"Aprendizado",back:"Voltar",
 harvested:"do campo colhido",lanesDone:"{a} de {b} fileiras concluídas",ripeLeft:"Árvores maduras restantes",pickNext:"Colha agora: fileira {n}",pickNextWhy:"É a que tem mais fruta madura neste momento.",
@@ -224,7 +257,17 @@ vTitle:"Pedir visita de técnico",vSub:"Isso não dá para arrumar pelo app. Con
 phTitle:"Tirar uma foto",phWhat:"O que tem na foto?",phFruit:"Um problema na fruta",phRobot:"O robô",phOpen:"Toque para abrir a câmera",phAgain:"Toque para tirar de novo",phKind:"Que tipo de problema?",phLane:"Fileira",phTree:"Número da árvore",phNote:"Nota curta (opcional)",save:"Salvar foto",phNeed:"Tire uma foto primeiro.",phSaved:"Foto salva. Obrigado, isso ajuda o robô a aprender.",phRobotSaved:"Foto do robô salva. Ela será anexada às visitas pedidas.",
 lnTitle:"O robô está aprendendo",lnBig:"das frutas colhidas certo na primeira tentativa",lnUp:"{n} pontos a mais que em {m}",goal:"Meta {n}%",lnSpot:"Quão bem ele encontra problemas",lnTeam:"Fotos da sua equipe",lnWeek:"{n} esta semana",lnHow:"Cada foto da sua equipe mostra ao robô um exemplo novo. Assim ele encontra problemas mais cedo e colhe com mais cuidado.",sample:"Números de exemplo",
 liAcc:"reconhecido certo",liPhotos:"Fotos recebidas",liNeed:"Fotos que faltam",liNeedV:"cerca de {n} a mais",liMix:"Muitas vezes confundido com",tapRow:"Toque num problema para ver mais",addFruit:"Adicionar sua fruta",editCrop:"Editar detalhes",afTitle:"Adicionar sua fruta",afEdit:"Editar detalhes da fruta",afName:"Nome da fruta",afVar:"Variedade (opcional)",afColor:"Cor",afShape:"Formato",shRound:"Redonda",shPear:"Formato de pera",shSmall:"Pequena, em pares",shOval:"Comprida",colRed:"Vermelho",colOrange:"Laranja",colYellow:"Amarelo",colGreen:"Verde",colPurple:"Roxo",colPink:"Rosa",afSeason:"Época de colheita",afFrom:"De",afTo:"Até",afMethod:"Como é colhida?",mTwist:"Levantar e girar",mCut:"Cortar o cabo",mStem:"Colher com o cabo",mShake:"Sacudir o galho",mTwistD:"O robô segura a fruta com cuidado, levanta e gira. A fruta madura sai fácil.",mCutD:"O robô segura a fruta e corta o cabo com uma tesoura pequena. Assim a casca não se machuca.",mStemD:"O robô colhe a fruta com o cabo. Ela fica fresca por mais tempo.",mShakeD:"O robô sacode o galho de leve. A fruta madura cai numa rede embaixo.",afEvery:"De quanto em quanto tempo verificar as árvores?",everyN:"A cada {n} dias",every1:"Todo dia",afSize:"Tamanho do campo",afLanes:"Fileiras",afTrees:"Árvores por fileira",afNote:"Notas para sua equipe (opcional)",afSave:"Salvar fruta",afSaveEd:"Salvar detalhes",afNeed:"Escreva o nome da fruta.",afSaved:"Pronto: {n} foi adicionada. Seu robô vai começar a aprender esta fruta.",afUpd:"Detalhes salvos.",myField:"Seu campo",ciTitle:"Sobre esta cultura",ciSeason:"Época de colheita",inSeason:"Agora é época",outSeason:"A próxima época começa em {m}",ciHow:"Como o robô colhe",ciCheck:"Verificar as árvores",nextCheck:"Próxima verificação: {d}",dueToday:"Verifique as árvores hoje",lastChk:"Última verificação: {d}",chkToday:"Verifiquei hoje",chkT:"Próxima verificação: {d}",ciNotes:"Notas",range:"{a} a {b}",fewer:"Menos",more:"Mais",
-planTitle:"Plano do robô para hoje",planSub:"Feito pela IA do robô com base na bateria, nas frutas maduras e no que falta colher.",planCard:"Plano do robô",planCardV:"Colhe até {t} e depois carrega sozinho",autoCh:"Carga automática",autoChD:"Quando a bateria fica baixa, o robô volta sozinho ao carregador e depois retorna para continuar colhendo.",autoOff:"A carga automática está desligada. O robô vai parar quando a bateria acabar, e alguém terá que levá-lo ao carregador.",fullCh:"Uma carga completa dura cerca de 6 horas.",chgTime:"Carregar leva cerca de 1 h 30 min.",blkPick:"Colhendo",blkGo:"Indo carregar",blkChg:"Carregando",blkBack:"Volta a colher",blkDone:"Campo concluído",blkStop:"Para: bateria vazia",aboutTrees:"cerca de {n} árvores, fileiras {a} a {b}",aboutTrees1:"cerca de {n} árvores, fileira {a}",finishAt:"Neste ritmo, o campo todo termina por volta de {t}.",batLevel:"Bateria nas próximas horas",seePlan:"Ver o plano de hoje",rBattery:"Restam {p}%. Ele vai carregar sozinho às {t}.",rBatteryOff:"Restam {p}%. A carga automática está desligada.",rdTimeV:"cerca de {h} h {m} min",rdFull:"Uma carga completa dura",rdAuto:"Carga automática",on:"Ligada",off:"Desligada",hours:"{n} h"}
+planTitle:"Plano do robô para hoje",planSub:"Feito pela IA do robô com base na bateria, nas frutas maduras e no que falta colher.",planCard:"Plano do robô",planCardV:"Colhe até {t} e depois carrega sozinho",autoCh:"Carga automática",autoChD:"Quando a bateria fica baixa, o robô volta sozinho ao carregador e depois retorna para continuar colhendo.",autoOff:"A carga automática está desligada. O robô vai parar quando a bateria acabar, e alguém terá que levá-lo ao carregador.",fullCh:"Uma carga completa dura cerca de 6 horas.",chgTime:"Carregar leva cerca de 1 h 30 min.",blkPick:"Colhendo",blkGo:"Indo carregar",blkChg:"Carregando",blkBack:"Volta a colher",blkDone:"Campo concluído",blkStop:"Para: bateria vazia",aboutTrees:"cerca de {n} árvores, fileiras {a} a {b}",aboutTrees1:"cerca de {n} árvores, fileira {a}",finishAt:"Neste ritmo, o campo todo termina por volta de {t}.",batLevel:"Bateria nas próximas horas",seePlan:"Ver o plano de hoje",rBattery:"Restam {p}%. Ele vai carregar sozinho às {t}.",rBatteryOff:"Restam {p}%. A carga automática está desligada.",rdTimeV:"cerca de {h} h {m} min",rdFull:"Uma carga completa dura",rdAuto:"Carga automática",on:"Ligada",off:"Desligada",hours:"{n} h",signTitle:"Entrar",signAs:"Você vai entrar como: {r}",staffId:"ID de funcionário",signBtn:"Entrar",signDemo:"Demonstração: qualquer ID funciona. No app real, os gerentes também usam uma senha.",needId:"Escreva seu ID de funcionário.",acctTitle:"Conta",signedAs:"Conectado como {id}",switchUser:"Trocar de usuário",langRow:"Idioma",cropRow:"Cultura",demoS:"Demo",acctBtn:"Conta",teachPhoto:"Tirar foto para ensinar o robô",roleTitle:"Quem vai usar o app?",roleSub:"Cada pessoa vê o que precisa. Você pode trocar a qualquer hora no topo da tela.",rMgr:"Gerente ou dono",rMgrD:"Veja o campo todo, a colheita, os custos e a economia, de qualquer lugar.",rSup:"Encarregado do campo",rSupD:"Planeje a colheita, acompanhe o robô e resolva problemas.",rWrk:"Trabalhador de meio período",rWrkD:"Sua ronda de verificação e tarefas simples do dia.",changeRole:"Trocar quem usa o app",rMgrS:"Gerente",rSupS:"Encarregado",rWrkS:"Trabalhador",
+roundTitle:"Ronda de verificação",roundSub:"Frutas maduras que o robô deixou. Vá direto a estes pontos, sem andar por todas as fileiras.",roundCard:"Ronda de hoje",spotsN:"{n} pontos, cerca de {f} frutas",roundTime:"cerca de {m} min",rHidden:"Escondida atrás das folhas",rUnsure:"O robô não teve certeza se estava madura",rReach:"Difícil demais para o robô alcançar",level:"nível {n}",markPicked:"Colhida",undo:"Desfazer",roundDone:"Tudo pronto. Obrigado!",roundLeft:"{a} de {b} feitos",startRound:"Começar a ronda",kM:"Para colher à mão",spotsHere:"Frutas para colher à mão",
+goodMorning:"Bom dia",goodAfternoon:"Boa tarde",goodEvening:"Boa noite",heatTitle:"Dias de calor",heatTxt:"Em dias de calor, não entre no campo das 11:00 às 14:00. O robô colhe nesse horário, e você continua depois.",heatTxt_g:"Em dias de calor, não entre na estufa das 11:00 às 14:00. O robô colhe nesse horário, e você continua depois.",
+tmrTitle:"Amanhã",tmrYes:"Cerca de {n} pontos para verificar. Venha às 9:00. Leva cerca de {m} min.",tmrNo:"Amanhã quase não há nada para verificar. Pode ficar em casa.",robotNow:"O robô agora",nowPick:"Colhendo",nowChg:"Carregando",untilT:"até {t}",
+planCardC:"Carregando até {t}, depois volta a colher",rBatteryC:"Carregando: {p}%. Volta a colher às {t}.",blkRound:"Pessoas: ronda de verificação",blkHeat:"Quente demais para as pessoas",planPower:"Ele carrega só o que precisa para o próximo trabalho, sem desperdiçar energia.",chgTime:"Carregar leva cerca de 3 horas.",
+mgrTitle:"Visão geral da fazenda",mgrPicked:"Frutas colhidas hoje pelo robô",mgrHours:"Tempo de trabalho economizado hoje",mgrHoursV:"cerca de {n} h",mgrNight:"Colhido à noite e no calor",mgrNightV:"{a} h das suas {b} h por dia",mgrPlan:"Seu plano",mgrPlanV:"Assinatura, pagamento anual",seePlans:"Ver planos e preços",trialRep:"Relatório do teste",trialRepV:"O que o robô fez no seu teste de 4 semanas",
+plansTitle:"Planos e preços",plansSub:"Use o robô sem pagar muito de uma vez. Comece pequeno e escolha o que serve.",pTrial:"Teste pago",pTrialD:"Teste numa parte pequena da sua fazenda por 1 mês. Nós instalamos, ensinamos sua equipe e entregamos um relatório.",pRent:"Aluguel por temporada",pRentD:"Só para a sua época mais corrida. Devolva quando o pico passar.",pMem:"Assinatura",pMemD:"Tudo incluído: o robô, o app, consertos, visitas e atualizações. Pague por mês ou por ano.",pBuy:"Comprar o robô",pBuyD:"Para fazendas grandes. Subsídios do governo podem pagar uma parte. Adicione um plano de cuidado para consertos.",perMonth:"/ mês",perYear:"/ ano",oneTime:"pagamento único",current:"Seu plano",askPlan:"Perguntar sobre este plano",askT:"Pedido salvo. Vamos entrar em contato sobre este plano.",samplePrices:"Preços de exemplo para a demonstração.",minMonths:"mínimo 2 meses",subsidy:"antes do subsídio",priceBuy:"¥2–5 milhões",
+repTitle:"Relatório do teste",repSub:"2 fileiras, 4 semanas. Números de exemplo.",repFruit:"Frutas colhidas pelo robô",repHours:"Tempo de trabalho economizado",repNight:"Horas trabalhadas à noite e no calor",repFound:"Frutas maduras colhidas pelo robô",repFoundV:"{a}% no início, {b}% no fim",repIssues:"Problemas encontrados cedo",repNext:"Próximo passo",repNextD:"Continue com uma assinatura ou um aluguel por temporada.",
+lnBig:"das frutas maduras colhidas pelo robô",lnRound:"Sua ronda de verificação está ficando mais curta",lnRoundV:"{a} min em {m}, {b} min agora",lnMore:"Quanto mais você usa, melhor fica: o robô colhe mais e sua ronda fica mais curta.",teach:"Ensinar o robô",teachSub:"Como é uma fruta madura na sua fazenda. O robô usa isso para decidir o que colher.",stUnripe:"Verde",stTurning:"Mudando de cor",stRipe:"Madura, colher",sizeCm:"cerca de {n} cm",afSize2:"Tamanho de uma fruta madura (cm)",afGrow:"Onde cresce?",gTree:"Em árvores",gGh:"Plantas em estufa",
+aboutTrees:"cerca de {n} frutas, fileiras {a} a {b}",aboutTrees1:"cerca de {n} frutas, fileira {a}",
+tree_g:"Planta {n}",where_g:"Fileira {l}, planta {t}",laneTrees_g:"{n} plantas",trees_g:"Plantas",tapTree_g:"Toque numa planta para ver as frutas",onTree_g:"Frutas nesta planta",probsTree_g:"Problemas nesta planta",noneTree_g:"Nenhum problema nesta planta.",photoTree_g:"Tirar foto desta planta",prevTree_g:"Planta anterior",nextTree_g:"Próxima planta",ripeLeft_g:"Plantas maduras restantes",prRipeV_g:"{n} plantas maduras",phTree_g:"Número da planta",map_g:"Mapa da estufa"}
 };
 const LANGS=["en","ja","es","pt"];
 
@@ -236,30 +279,34 @@ fly:{k:"insects",mix:"moth",en:["Fruit fly marks on the skin","Look for small da
 scab:{k:"disease",mix:"rot",en:["Dark spots on leaves and fruit (scab)","Look for olive or black spots that feel rough.","Remove spotted fruit. Keep it out of the bins."],ja:["葉と実に黒い斑点（黒星病）","ざらざらした、黒っぽい斑点を探します。","斑点のある実は取り除き、コンテナに入れないでください。"],es:["Manchas oscuras en hojas y fruta (sarna)","Busca manchas oscuras que se sienten ásperas.","Quita la fruta manchada. No la pongas en los cajones."],pt:["Manchas escuras nas folhas e na fruta (sarna)","Procure manchas escuras e ásperas.","Retire a fruta manchada. Não coloque nas caixas."]},
 rot:{k:"disease",mix:"sun",en:["Soft brown patches (brown rot)","Look for brown soft areas, sometimes with grey dust.","Remove rotten fruit from the tree and the ground. Don't touch good fruit after."],ja:["やわらかい茶色の部分（灰星病）","茶色くやわらかい部分を探します。灰色の粉がつくこともあります。","腐った実を木と地面から取り除き、そのあと健康な実にさわらないでください。"],es:["Zonas marrones y blandas (podredumbre parda)","Busca zonas marrones y blandas, a veces con polvo gris.","Quita la fruta podrida del árbol y del suelo. Después no toques la fruta sana."],pt:["Partes marrons e moles (podridão-parda)","Procure partes marrons e moles, às vezes com pó cinza.","Retire a fruta podre da árvore e do chão. Depois não toque na fruta boa."]},
 crack:{k:"damage",mix:"sun",en:["Cracks in the skin after rain","Look for splits around the stem or on the side of the fruit.","Pick cracked fruit first. Sort it for juice or jam."],ja:["雨のあとに皮が割れている","へたのまわりや横の割れ目を探します。","割れた実を先に収穫し、ジュースやジャム用に分けてください。"],es:["Piel agrietada después de la lluvia","Busca grietas cerca del tallo o en el costado.","Cosecha primero la fruta agrietada. Sepárala para jugo o mermelada."],pt:["Casca rachada depois da chuva","Procure rachaduras perto do cabo ou na lateral.","Colha primeiro a fruta rachada. Separe para suco ou geleia."]},
+whitefly:{k:"insects",mix:"aphid",en:["Small white flies under the leaves (whitefly)","Shake a plant gently. Look for tiny white flies and sticky leaves.","Put up yellow sticky traps. Tell your spray advisor."],ja:["葉の裏に小さな白い虫（コナジラミ）","株を軽くゆらして、小さな白い虫やべたつく葉を探します。","黄色い粘着トラップを付け、防除の担当者に伝えてください。"],es:["Moscas blancas pequeñas bajo las hojas (mosca blanca)","Sacude la planta con cuidado. Busca moscas blancas pequeñas y hojas pegajosas.","Pon trampas amarillas pegajosas. Avisa a tu asesor de fumigación."],pt:["Mosquinhas brancas embaixo das folhas (mosca-branca)","Sacuda a planta de leve. Procure mosquinhas brancas e folhas grudentas.","Coloque armadilhas amarelas adesivas. Avise seu técnico de pulverização."]},
+mold:{k:"disease",mix:"rot",en:["Grey fuzzy mold on fruit and stems (grey mold)","Look for soft spots covered in grey dust, often after damp days.","Remove moldy fruit and leaves. Open the vents to dry the air."],ja:["実や茎に灰色のかび（灰色かび病）","湿った日のあとに、灰色の粉におおわれたやわらかい部分を探します。","かびた実と葉を取り除き、換気して空気を乾かしてください。"],es:["Moho gris en frutas y tallos (moho gris)","Busca zonas blandas cubiertas de polvo gris, sobre todo después de días húmedos.","Quita la fruta y las hojas con moho. Abre las ventanas para secar el aire."],pt:["Mofo cinza nos frutos e caules (mofo-cinzento)","Procure partes moles cobertas de pó cinza, principalmente depois de dias úmidos.","Retire frutos e folhas com mofo. Abra as janelas para secar o ar."]},
 sun:{k:"damage",mix:"rot",en:["Sun damage on the skin","Look for pale or brown patches on the sunny side.","Safe to eat. Sort it for juice."],ja:["皮の日焼け","日の当たる側の、白っぽい部分や茶色い部分を探します。","食べても安全です。ジュース用に分けてください。"],es:["Daño por sol en la piel","Busca manchas pálidas o marrones en el lado del sol.","Se puede comer. Sepárala para jugo."],pt:["Queimadura de sol na casca","Procure manchas claras ou marrons no lado do sol.","Pode ser comida. Separe para suco."]}
 };
 
 /* crops */
 const CROPS={
-apple:{n:{en:"Apples",ja:"りんご",es:"Manzanas",pt:"Maçãs"},v:{en:"Fuji",ja:"ふじ",es:"Fuji",pt:"Fuji"},b:{en:"North block",ja:"北区画",es:"Bloque norte",pt:"Bloco norte"},lanes:12,trees:20,done:5,cur:13,iss:["moth","scab","sun"],acc:[60,62,63,65,67,68],spot:[82,71,64],photos:146,ppt:148,season:[9,11],method:"twist",every:3},
-pear:{n:{en:"Pears",ja:"なし",es:"Peras",pt:"Peras"},v:{en:"Hosui",ja:"豊水",es:"Hosui",pt:"Hosui"},b:{en:"River block",ja:"川沿い区画",es:"Bloque del río",pt:"Bloco do rio"},lanes:10,trees:18,done:7,cur:4,iss:["aphid","scab","sun"],acc:[58,60,61,63,64,66],spot:[77,73,61],photos:98,ppt:122,season:[7,8],method:"twist",every:2},
-orange:{n:{en:"Oranges",ja:"オレンジ",es:"Naranjas",pt:"Laranjas"},v:{en:"Valencia",ja:"バレンシア",es:"Valencia",pt:"Valência"},b:{en:"Hill block",ja:"丘の区画",es:"Bloque de la colina",pt:"Bloco do morro"},lanes:14,trees:16,done:3,cur:9,iss:["fly","rot","crack"],acc:[62,63,65,66,68,69],spot:[79,68,74],photos:173,ppt:210,season:[2,5],method:"cut",every:7},
-peach:{n:{en:"Peaches",ja:"もも",es:"Melocotones",pt:"Pêssegos"},v:{en:"Hakuto",ja:"白桃",es:"Hakuto",pt:"Hakuto"},b:{en:"East block",ja:"東区画",es:"Bloque este",pt:"Bloco leste"},lanes:10,trees:20,done:2,cur:6,iss:["aphid","rot","sun"],acc:[55,57,59,61,62,64],spot:[74,69,60],photos:81,ppt:96,season:[6,7],method:"twist",every:2},
-cherry:{n:{en:"Cherries",ja:"さくらんぼ",es:"Cerezas",pt:"Cerejas"},v:{en:"Sato Nishiki",ja:"佐藤錦",es:"Sato Nishiki",pt:"Sato Nishiki"},b:{en:"South block",ja:"南区画",es:"Bloque sur",pt:"Bloco sul"},lanes:8,trees:24,done:6,cur:18,iss:["fly","rot","crack"],acc:[52,55,57,58,60,61],spot:[70,66,72],photos:64,ppt:640,season:[5,6],method:"stem",every:1}
+tomato:{n:{en:"Mini tomatoes",ja:"ミニトマト",es:"Tomates cherry",pt:"Tomates-cereja"},v:{en:"Greenhouse, 6,000 m²",ja:"ハウス 6,000 m²",es:"Invernadero de 6.000 m²",pt:"Estufa de 6.000 m²"},b:{en:"Main farm",ja:"本農場",es:"Granja principal",pt:"Fazenda principal"},kind:"gh",lanes:10,trees:30,done:4,cur:18,iss:["whitefly","mold","crack"],acc:[48,51,53,56,58,60],spot:[78,70,74],photos:212,ppt:45,season:[0,11],method:"cut",every:1,size:3},
+apple:{n:{en:"Apples",ja:"りんご",es:"Manzanas",pt:"Maçãs"},v:{en:"Fuji",ja:"ふじ",es:"Fuji",pt:"Fuji"},b:{en:"North block",ja:"北区画",es:"Bloque norte",pt:"Bloco norte"},lanes:12,trees:20,done:5,cur:13,iss:["moth","scab","sun"],acc:[60,62,63,65,67,68],spot:[82,71,64],photos:146,ppt:148,season:[9,11],method:"twist",every:3,size:8},
+pear:{n:{en:"Pears",ja:"なし",es:"Peras",pt:"Peras"},v:{en:"Hosui",ja:"豊水",es:"Hosui",pt:"Hosui"},b:{en:"River block",ja:"川沿い区画",es:"Bloque del río",pt:"Bloco do rio"},lanes:10,trees:18,done:7,cur:4,iss:["aphid","scab","sun"],acc:[58,60,61,63,64,66],spot:[77,73,61],photos:98,ppt:122,season:[7,8],method:"twist",every:2,size:10},
+orange:{n:{en:"Oranges",ja:"オレンジ",es:"Naranjas",pt:"Laranjas"},v:{en:"Valencia",ja:"バレンシア",es:"Valencia",pt:"Valência"},b:{en:"Hill block",ja:"丘の区画",es:"Bloque de la colina",pt:"Bloco do morro"},lanes:14,trees:16,done:3,cur:9,iss:["fly","rot","crack"],acc:[62,63,65,66,68,69],spot:[79,68,74],photos:173,ppt:210,season:[2,5],method:"cut",every:7,size:7},
+peach:{n:{en:"Peaches",ja:"もも",es:"Melocotones",pt:"Pêssegos"},v:{en:"Hakuto",ja:"白桃",es:"Hakuto",pt:"Hakuto"},b:{en:"East block",ja:"東区画",es:"Bloque este",pt:"Bloco leste"},lanes:10,trees:20,done:2,cur:6,iss:["aphid","rot","sun"],acc:[55,57,59,61,62,64],spot:[74,69,60],photos:81,ppt:96,season:[6,7],method:"twist",every:2,size:8},
+cherry:{n:{en:"Cherries",ja:"さくらんぼ",es:"Cerezas",pt:"Cerejas"},v:{en:"Sato Nishiki",ja:"佐藤錦",es:"Sato Nishiki",pt:"Sato Nishiki"},b:{en:"South block",ja:"南区画",es:"Bloque sur",pt:"Bloco sul"},lanes:8,trees:24,done:6,cur:18,iss:["fly","rot","crack"],acc:[52,55,57,58,60,61],spot:[70,66,72],photos:64,ppt:640,season:[5,6],method:"stem",every:1,size:2.5}
 };
 const CROPK=Object.keys(CROPS);
 
 /* ================= state ================= */
-let S={lang:null,crop:null,tab:"field",stack:[],filter:"all",reports:[],visits:[],robotShots:0,camsFixed:false,checkedAt:null,photosWeek:23,st:{},sheet:null,g:{step:0,park:false,d2:false,d3:false,tune:0},ph:{target:"fruit",kind:"insects",lane:1,tree:"",note:""},vwhen:null,vstop:null,vnote:"",phFrom:null,custom:{},over:{},lastChk:{},autoCharge:true,ffEdit:null,ffFrom:null};
+let S={lang:null,crop:null,tab:"field",stack:[],filter:"all",reports:[],visits:[],robotShots:0,camsFixed:false,checkedAt:null,photosWeek:23,st:{},sheet:null,g:{step:0,park:false,d2:false,d3:false,tune:0},ph:{target:"fruit",kind:"insects",lane:1,tree:"",note:""},vwhen:null,vstop:null,vnote:"",phFrom:null,custom:{},over:{},lastChk:{},autoCharge:true,ffEdit:null,ffFrom:null,role:null,uid:null,sd:{}};
 const photos={};let pending=null,checking=-1,lastKey="",dir="tab",sheetAnim=false;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const lg=()=>S.lang||"en";
-const t=(k,v={})=>((L[lg()]||L.en)[k]??L.en[k]??k).replace(/\{(\w+)\}/g,(_,x)=>v[x]??"");
+const t=(k,v={})=>{const D=L[lg()]||L.en,g=isGH()?D[k+"_g"]:undefined;return(g??D[k]??L.en[k]??k).replace(/\{(\w+)\}/g,(_,x)=>v[x]??"")};
+const isGH=()=>(CROPS[S.crop]||CROPS.tomato).kind==="gh";
 const num=n=>new Intl.NumberFormat(lg()).format(n);
 const ago=ms=>{const m=Math.max(1,Math.round(ms/60000)),f=new Intl.RelativeTimeFormat(lg(),{numeric:"auto"});return m<60?f.format(-m,"minute"):m<1440?f.format(-Math.round(m/60),"hour"):f.format(-Math.round(m/1440),"day")};
 const mon=(m,s)=>new Intl.DateTimeFormat(lg(),{month:s?"short":"long"}).format(new Date(2026,m,1));
-const C=()=>CROPS[S.crop||"apple"];
+const C=()=>CROPS[S.crop||"tomato"];
 const cat=id=>CAT[id][lg()]||CAT[id].en;
 const kindName=k=>t("k"+k[0].toUpperCase()+k.slice(1));
 
@@ -278,8 +325,10 @@ function farm(ck){if(cache[ck])return cache[ck];const c=CROPS[ck];let sd=ck.leng
  const tot=c.lanes*c.trees,pk=lanes.reduce((a,l)=>a+l.p,0);
  const pos=[[Math.min(3,c.lanes),Math.min(14,c.trees)],[curLane,Math.max(1,c.cur-4)],[Math.min(c.lanes,curLane+2),2]];
  const issues=c.iss.map((cid,i)=>({id:ck+"-"+i,cat:cid,kind:CAT[cid].k,lane:pos[i][0],tree:pos[i][1],src:i===1?"team":"robot",who:"Aiko",ago:[52,95,20][i]*60000,sure:[86,74,91][i],sim:[3,2,5][i],crop:ck}));
- return cache[ck]={lanes,curLane,curTree:c.cur,pct:Math.round(pk/tot*100),lanesDone:lanes.filter(l=>l.p===c.trees).length,ripeLeft:lanes.reduce((a,l)=>a+l.r,0),fruit:lanes.reduce((a,l)=>a+l.fruit,0),left:tot-pk,issues,next:lanes.filter(l=>l.p<c.trees).sort((a,b)=>b.r-a.r)[0].n}}
-const F=()=>farm(S.crop||"apple");
+ const spots=[];let s2=ck.length*977+c.lanes*13;const r2=()=>(s2=(s2*9301+49297)%233280)/233280;
+ for(let n=Math.max(1,curLane-2);n<=Math.min(curLane,c.lanes);n++)lanes[n-1].trees.forEach((x,j)=>{if(x.st==="p"&&r2()<(c.kind==="gh"?.3:.25)&&spots.length<18)spots.push({id:ck+"-s"+n+"-"+(j+1),lane:n,tree:j+1,level:c.kind==="gh"?1+Math.floor(r2()*12):0,n:c.kind==="gh"?3+Math.floor(r2()*10):1+Math.floor(r2()*5),why:["hidden","unsure","reach"][Math.floor(r2()*3)]})});
+ return cache[ck]={spots,soonTrees:lanes.reduce((a,l)=>a+l.s,0),lanes,curLane,curTree:c.cur,pct:Math.round(pk/tot*100),lanesDone:lanes.filter(l=>l.p===c.trees).length,ripeLeft:lanes.reduce((a,l)=>a+l.r,0),fruit:lanes.reduce((a,l)=>a+l.fruit,0),left:tot-pk,issues,next:lanes.filter(l=>l.p<c.trees).sort((a,b)=>b.r-a.r)[0].n}}
+const F=()=>farm(S.crop||"tomato");
 const allIssues=()=>[...S.reports.filter(r=>r.crop===S.crop).slice().reverse(),...F().issues];
 const findIssue=id=>[...S.reports,...F().issues].find(i=>i.id===id);
 const issTitle=i=>i.cat?cat(i.cat)[0]:(i.note||kindName(i.kind));
@@ -288,32 +337,41 @@ const PAL={red:{f:"#E5483B",a:"#E5483B",d:"#B8352B",s:"#FDEDEB"},orange:{f:"#F79
 const COLK=Object.keys(PAL),SHAPES=["round","pear","small","oval"],METHODS=["twist","cut","stem","shake"];
 const cap=x=>x[0].toUpperCase()+x.slice(1),mk=m=>"m"+cap(m);
 function addCustom(k,o){const nm={},vv={},bb={};LANGS.forEach(x=>{nm[x]=o.n;vv[x]=o.v||"";bb[x]=L[x].myField});
- CROPS[k]={n:nm,v:vv,b:bb,lanes:o.lanes,trees:o.trees,done:0,cur:0,iss:["fly","rot","sun"],acc:[48,50,51,53,54,56],spot:[58,54,50],photos:0,ppt:120,season:o.season,method:o.method,every:o.every,note:o.note||"",shape:o.shape,color:o.color,custom:1};delete cache[k]}
+ CROPS[k]={n:nm,v:vv,b:bb,lanes:o.lanes,trees:o.trees,done:0,cur:0,iss:["fly","rot","sun"],acc:[48,50,51,53,54,56],spot:[58,54,50],photos:0,ppt:120,season:o.season,method:o.method,every:o.every,note:o.note||"",shape:o.shape,color:o.color,size:o.size||5,kind:o.kind||"tree",custom:1};delete cache[k]}
 const cropKeys=()=>Object.keys(CROPS);
-const info=k=>{const ck=CROPS[k]?k:"apple";return{season:CROPS[ck].season,method:CROPS[ck].method,every:CROPS[ck].every,note:CROPS[ck].note||"",...(S.over[ck]||{})}};
+const info=k=>{const ck=CROPS[k]?k:"tomato";return{season:CROPS[ck].season,method:CROPS[ck].method,every:CROPS[ck].every,size:CROPS[ck].size||5,note:CROPS[ck].note||"",...(S.over[ck]||{})}};
 const inRange=(m,[a,b])=>a<=b?m>=a&&m<=b:m>=a||m<=b;
 const ymd=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
 const pday=x=>{const[y,m,d]=x.split("-").map(Number);return new Date(y,m-1,d)};
 const fdate=d=>new Intl.DateTimeFormat(lg(),{weekday:"long",month:"long",day:"numeric"}).format(d);
 const everyTxt=n=>+n===1?t("every1"):t("everyN",{n});
 const seasonTxt=se=>t("range",{a:mon(se[0]),b:mon(se[1])});
-function checkDates(ck){ck=CROPS[ck]?ck:"apple";const inf=info(ck),today=new Date();today.setHours(0,0,0,0);const last=S.lastChk[ck]?pday(S.lastChk[ck]):new Date(today.getTime()-86400000);const next=new Date(last);next.setDate(next.getDate()+(+inf.every||1));return{last,next,due:next<=today}}
+function checkDates(ck){ck=CROPS[ck]?ck:"tomato";const inf=info(ck),today=new Date();today.setHours(0,0,0,0);const last=S.lastChk[ck]?pday(S.lastChk[ck]):new Date(today.getTime()-86400000);const next=new Date(last);next.setDate(next.getDate()+(+inf.every||1));return{last,next,due:next<=today}}
 function saveStore(){try{localStorage.setItem("orchard-store",JSON.stringify({custom:S.custom,over:S.over,lastChk:S.lastChk}))}catch{}}
 /* battery plan: 6 h per full charge, auto charge */
-const BAT=38,FULL=360,CHG=90,LOW=10,TPM=.5;
+let BAT=38;const FULL=360,CHG=180,LOW=10,RATE=250,NIGHT_H=11;
+/* daily routine planned by the robot: picks at night and in the heat hours, charges while people work */
+const RT=[[0,180,"chg"],[180,540,"pick"],[540,720,"chg"],[720,960,"pick"],[960,1080,"chg"],[1080,1440,"pick"]];
+function batM(m){m=((m%1440)+1440)%1440;if(m<180)return m/180*100;if(m<540)return 100-(m-180)/360*100;if(m<720)return(m-540)/180*100;if(m<960)return 100-(m-720)/360*100;if(m<1080)return 100/3+(m-960)/180*100;return 100-(m-1080)/360*100}
+const dayBase=()=>{const d=new Date();d.setHours(0,0,0,0);return d.getTime()};
+const batNow=()=>Math.round(batM((Date.now()-dayBase())/6e4));
+function nowBlock(){const b0=dayBase(),m=(Date.now()-b0)/6e4,b=RT.find(([a,z])=>m>=a&&m<z)||RT[0];return{k:b[2],to:b0+b[1]*6e4}}
+function robotToday(){const b0=dayBase(),now=Date.now(),st=b0-6*36e5;let m=0;for(let day=-1;day<=0;day++)for(const[a,z,k]of RT){if(k!=="pick")continue;const x=Math.max(b0+(day*1440+a)*6e4,st),y=Math.min(b0+(day*1440+z)*6e4,now);if(y>x)m+=(y-x)/6e4}return Math.round(m/60*RATE)}
 const fmtT=ms=>{const d=new Date(ms),same=new Date().toDateString()===d.toDateString();return new Intl.DateTimeFormat(lg(),same?{hour:"numeric",minute:"2-digit"}:{weekday:"short",hour:"numeric",minute:"2-digit"}).format(d)};
-function plan(){const f=F(),c=C(),now=Date.now(),auto=S.autoCharge!==false;let tm=now,bat=BAT,left=f.left,pos=(f.curLane-1)*c.trees+f.curTree;const B=[],P=[[tm,bat]],end=now+16*3600e3;
- const laneOf=x=>Math.min(c.lanes,Math.floor(x/c.trees)+1);
- while(tm<end&&left>0){const work=((auto?bat-LOW:bat)/100)*FULL,tr=Math.max(0,Math.min(left,Math.floor(work*TPM))),mins=tr/TPM;
-  if(tr>0)B.push({k:"pick",from:tm,to:tm+mins*6e4,n:tr,a:laneOf(pos),b:laneOf(pos+tr-1)});pos+=tr;left-=tr;tm+=mins*6e4;bat-=mins/FULL*100;P.push([tm,bat]);
-  if(left<=0){B.push({k:"done",from:tm});break}
-  if(!auto){B.push({k:"stop",from:tm});break}
-  B.push({k:"go",from:tm});tm+=10*6e4;bat-=10/FULL*100;P.push([tm,bat]);
-  const ch=(100-bat)/100*CHG;B.push({k:"chg",from:tm,to:tm+ch*6e4});tm+=ch*6e4;bat=100;P.push([tm,bat]);
-  B.push({k:"back",from:tm});tm+=10*6e4;bat-=10/FULL*100;P.push([tm,bat])}
- return{B,P,now}}
+function plan(){const f=F(),now=Date.now(),auto=S.autoCharge!==false,b0=dayBase(),end=now+24*36e5,B=[],P=[];
+ const q=[];f.lanes.forEach(l=>l.trees.forEach(x=>{if(x.st!=="p"&&x.r>0)q.push({lane:l.n,r:x.r})}));let qi=0,qr=q[0]?.r||0,done=false;
+ const take=n=>{let got=0,a=q[qi]?.lane,b=a;while(got<n&&qi<q.length){const k=Math.min(qr,n-got);got+=k;qr-=k;b=q[qi].lane;if(qr<=0){qi++;qr=q[qi]?.r||0}}return{got,a,b}};
+ if(!auto){const mins=BAT/100*FULL,w=take(Math.round(mins/60*RATE)),z=now+mins*6e4;if(w.got)B.push({k:"pick",from:now,to:z,n:w.got,a:w.a,b:w.b});B.push({k:"stop",from:z});P.push([now,BAT],[z,0],[end,0]);return{B,P,now,end}}
+ for(let day=-1;day<=1;day++)for(const[a0,z0,k]of RT){const from=b0+(day*1440+a0)*6e4,to=b0+(day*1440+z0)*6e4;if(to<=now||from>=end)continue;const a=Math.max(from,now),z=Math.min(to,end);
+  if(k==="pick"){if(a0===720){const hs=b0+(day*1440+660)*6e4,he=b0+(day*1440+840)*6e4;if(he>now&&hs<end)B.push({k:"heat",from:Math.max(hs,now),to:he})}
+   if(done)continue;const w=take(Math.round((z-a)/36e5*RATE));if(w.got)B.push({k,from:a,to:a+w.got/RATE*36e5,n:w.got,a:w.a,b:w.b});if(qi>=q.length){done=true;B.push({k:"done",from:a+w.got/RATE*36e5})}}
+  else{B.push({k,from:a,to:z});if(a0===540)B.push({k:"round",from:a,to:z})}}
+ for(let x=now;x<=end;x+=15*6e4)P.push([x,batM((x-b0)/6e4)]);
+ B.sort((x,y)=>x.from-y.from||(x.k==="round")-(y.k==="round"));return{B,P,now,end}}
 const remTxt=()=>{const r=BAT/100*FULL;return t("rdTimeV",{h:Math.floor(r/60),m:Math.round(r%60/5)*5})};
-function planLine(){const{B}=plan(),go=B.find(b=>b.k==="go"),dn=B.find(b=>b.k==="done");return S.autoCharge===false?t("autoOff"):go?t("planCardV",{t:fmtT(go.from)}):dn?t("finishAt",{t:fmtT(dn.from)}):""}
+function planLine(){if(S.autoCharge===false)return t("autoOff");const nb=nowBlock();if(nb.k==="pick"){const dn=plan().B.find(b=>b.k==="done");return dn&&dn.from<nb.to?t("finishAt",{t:fmtT(dn.from)}):t("planCardV",{t:fmtT(nb.to)})}return t("planCardC",{t:fmtT(nb.to)})}
+const openSpots=()=>F().spots.filter(x=>!S.sd[x.id]);
+const roundMin=list=>Math.max(5,Math.round(list.length*1.2+list.reduce((a,x)=>a+x.n,0)*4/60));
 const batIcon=()=>`<span class="bt"><i class="growy" style="height:${BAT}%"></i></span>`;
 function planCard(d){return`<button type="button" class="card tap rise" style="--d:${d};display:flex;gap:16px;align-items:center" data-push="plan">${batIcon()}<span style="flex:1"><b>${t("planCard")}</b><span class="mut" style="display:block">${planLine()}</span></span>${chev()}</button>`}
 
@@ -323,11 +381,12 @@ field:'<path d="M3 6h18M3 12h18M3 18h18"/><circle cx="7" cy="6" r="1.6"/><circle
 prob:'<path d="M12 21c-5 0-8-3-8-8 0-4 3-7 8-7s8 3 8 7c0 5-3 8-8 8z"/><path d="M12 6c0-2 1-3 3-4"/><circle cx="10" cy="12" r="1"/><circle cx="14" cy="15" r="1"/>',
 photo:'<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',
 robot:'<rect x="5" y="8" width="14" height="10" rx="3"/><path d="M12 8V4M9.5 13h.01M14.5 13h.01M3 13h2M19 13h2M8 21v-3M16 21v-3"/>',
-learn:'<path d="M4 20V11M10 20V6M16 20v-6M21 20H3"/>',
+learn:'<path d="M4 20V11M10 20V6M16 20v-6M21 20H3"/>',globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>',person:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-7 8-7s8 3 8 7"/>',sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/>',coin:'<circle cx="12" cy="12" r="9"/><path d="M12 6.5v11M15 9.5c0-1.4-1.3-2-3-2s-3 .7-3 2 1.3 1.8 3 2.2 3 .9 3 2.3-1.3 2-3 2-3-.6-3-2"/>',doc:'<path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h7"/>',
 chev:'<path d="M9 5l7 7-7 7"/>',left:'<path d="M15 5l-7 7 7 7"/>',down:'<path d="M5 9l7 7 7-7"/>',check:'<path d="M5 12.5l4.5 4.5L19 7"/>',
 battery:'<rect x="3" y="7" width="16" height="10" rx="2.5"/><path d="M22 10v4M6 10v4M9 10v4"/>',arms:'<path d="M4 20l5-7 4 2 5-9"/><circle cx="18" cy="6" r="2"/><path d="M4 20h6"/>',cams:'<rect x="3" y="7" width="18" height="11" rx="3"/><circle cx="9" cy="12.5" r="2.5"/><circle cx="16" cy="12.5" r="2.5"/>',wheels:'<circle cx="7" cy="16" r="4"/><circle cx="17" cy="16" r="4"/><path d="M7 16h10M5 9h14"/>',soft:'<rect x="3" y="4" width="18" height="13" rx="2.5"/><path d="M8 21h8M8 9l-2 2 2 2M16 9l2 2-2 2"/>',signal:'<path d="M4 18h.01M8 18v-4M12 18v-7M16 18v-10M20 18V5"/>'};
 const svg=(k,s=24,w=2.2)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ic[k]}</svg>`;
 const BODY={
+tomato:'<circle cx="30" cy="35" r="18" fill="#E2402F"/><circle cx="23" cy="28" r="5" fill="#fff" opacity=".35"/><path d="M30 13v7M21 19l9 3 9-3M23 25l7-3 7 3" stroke="#4C9A2A" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>',
 apple:'<path d="M30 17c-9-5-19 1-19 13 0 11 8 20 19 18 11 2 19-7 19-18 0-12-10-18-19-13z" fill="#E5483B"/><path d="M14 26c1-5 5-8 9-8-4 3-6 6-6 10z" fill="#fff" opacity=".4"/><path d="M30 17c0-4 2-7 5-8" stroke="#6B4A2B" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M32 12c4-4 9-3 11-1-3 4-8 4-11 1z" fill="#7CB342"/>',
 pear:'<path d="M30 13c-5 0-7 6-7 11 0 4-11 8-11 19 0 9 8 14 18 14s18-5 18-14c0-11-11-15-11-19 0-5-2-11-7-11z" fill="#B9D34A"/><path d="M19 38c0-5 3-8 6-10-2 4-3 7-3 11z" fill="#fff" opacity=".4"/><path d="M30 14c0-4 1-7 4-9" stroke="#6B4A2B" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M32 9c4-4 9-3 11-1-3 4-8 4-11 1z" fill="#7CB342"/>',
 orange:'<circle cx="30" cy="34" r="19" fill="#F7931E"/><circle cx="23" cy="27" r="5" fill="#fff" opacity=".3"/><g fill="#E07A0B" opacity=".55"><circle cx="35" cy="40" r="1.2"/><circle cx="40" cy="33" r="1.2"/><circle cx="28" cy="44" r="1.2"/><circle cx="20" cy="38" r="1.2"/></g><path d="M30 15c2-4 7-6 12-4-3 5-8 6-12 4z" fill="#7CB342"/>',
@@ -342,7 +401,14 @@ function shapeBody(sh,col){const c=(PAL[col]||PAL.red).f,d=(PAL[col]||PAL.red).d
  return`<circle cx="30" cy="34" r="19" fill="${c}"/><circle cx="23" cy="27" r="5" fill="#fff" opacity=".35"/><path d="M30 15c0-4 2-7 4-8" stroke="#6B4A2B" stroke-width="2.6" fill="none" stroke-linecap="round"/>${LEAF}`}
 const fruit=(ck,s=60,kind="",cls="f")=>`<svg class="${cls}" width="${s}" height="${s}" viewBox="0 0 60 60" aria-hidden="true">${BODY[ck]||shapeBody(CROPS[ck]?.shape,CROPS[ck]?.color)}${kind?MARK[kind]||"":""}</svg>`;
 const FPOS=[[100,48],[78,58],[122,58],[62,78],[90,74],[114,80],[138,76],[52,100],[76,96],[100,98],[126,100],[148,98],[64,120],[88,118],[112,122],[136,120],[80,138],[120,138]];
-function treeArt(tr){const n=FPOS.length,tot=Math.max(1,tr.tot),k=v=>Math.round(v/tot*n);
+const GPOS=[[63,165],[77,165],[70,176],[123,140],[137,140],[130,151],[63,115],[77,115],[70,126],[123,90],[137,90],[130,101],[63,65],[77,65],[70,76],[123,42],[137,42],[130,53]];
+function treeArt(tr){if(isGH())return plantArt(tr);return treeArt0(tr)}
+function plantArt(tr){const n=GPOS.length,tot=Math.max(1,tr.tot),k=v=>Math.round(v/tot*n);let r=k(tr.r),s2=k(tr.s),p=tr.st==="p"?n:0,l=Math.max(0,n-r-s2-p);const seq=[...Array(r).fill("r"),...Array(s2).fill("s"),...Array(l).fill("l"),...Array(p).fill("p")].slice(0,n);const col={r:"var(--r)",s:"var(--s)",l:"var(--l)"};
+ return`<svg viewBox="0 0 200 200" class="tree" role="img" aria-label="${esc(t("onTree"))}"><ellipse cx="100" cy="192" rx="50" ry="6" fill="#eef1ef"/><path d="M30 10h140" stroke="#c9d0cc" stroke-width="3"/><path d="M100 10v18" stroke="#c9d0cc" stroke-width="1.5"/><path d="M100 190C95 150 105 115 98 75S102 40 100 26" stroke="#6A9A3A" stroke-width="5" fill="none" stroke-linecap="round"/>
+ <g fill="#A8D08D">${[[132,170],[66,150],[134,120],[66,100],[134,72],[68,48]].map(([x,y],i)=>`<ellipse cx="${x}" cy="${y}" rx="22" ry="9" transform="rotate(${i%2?-20:20} ${x} ${y})"/>`).join("")}</g>
+ <g stroke="#6A9A3A" stroke-width="2">${[[70,165,98],[130,140,102],[70,115,99],[130,90,101],[70,65,100],[130,42,100]].map(([x,y,sx])=>`<path d="M${sx} ${y-6}L${x} ${y-4}"/>`).join("")}</g>
+ ${seq.map((x,i)=>`<circle class="pop" style="--i:${i*3};transform-origin:${GPOS[i][0]}px ${GPOS[i][1]}px" cx="${GPOS[i][0]}" cy="${GPOS[i][1]}" r="${x==="p"?5:6.5}" ${x==="p"?'fill="#fff" fill-opacity=".75" stroke="#dfe6e1" stroke-width="1.5"':`fill="${col[x]}"`}/>`).join("")}</svg>`}
+function treeArt0(tr){const n=FPOS.length,tot=Math.max(1,tr.tot),k=v=>Math.round(v/tot*n);
  let r=k(tr.r),s=k(tr.s),p=tr.st==="p"?n:0,l=Math.max(0,n-r-s-p);const seq=[...Array(r).fill("r"),...Array(s).fill("s"),...Array(l).fill("l"),...Array(p).fill("p")].slice(0,n);
  const col={r:"var(--r)",s:"var(--s)",l:"var(--l)"};
  return`<svg viewBox="0 0 200 200" class="tree" role="img" aria-label="${esc(t("onTree"))}"><ellipse cx="100" cy="186" rx="62" ry="8" fill="#eef1ef"/><path d="M92 186c3-25 3-40 0-56h16c-3 16-3 31 0 56z" fill="#9B7653"/><path d="M100 142l-22-18M102 136l20-16" stroke="#9B7653" stroke-width="6" stroke-linecap="round"/>
@@ -351,18 +417,17 @@ function treeArt(tr){const n=FPOS.length,tot=Math.max(1,tr.tot),k=v=>Math.round(
 
 /* ================= shell ================= */
 function render(){
- const root=document.documentElement;root.lang=lg();root.dataset.crop=S.crop||"apple";
- const cc0=CROPS[S.crop||"apple"];if(cc0&&cc0.custom){const pl=PAL[cc0.color]||PAL.red;root.style.setProperty("--acc",pl.a);root.style.setProperty("--accd",pl.d);root.style.setProperty("--accs",pl.s)}else["--acc","--accd","--accs"].forEach(v=>root.style.removeProperty(v));
- $("demo").textContent=t("demo");$("langcode").textContent=lg().toUpperCase();$("langbtn").setAttribute("aria-label",t("changeLang"));
- $("logomk").innerHTML=fruit(S.crop||"apple",30);
- $("cropbtn").innerHTML=`${fruit(S.crop||"apple",30)}<span class="nm">${esc(C().n[lg()])}</span>${svg("down",14,3).replace("<svg",'<svg class="cv"')}`;$("cropbtn").setAttribute("aria-label",t("changeCrop"));
- $("nav").innerHTML=[["field","tField"],["prob","tProb"],["photo","tPhoto"],["robot","tRobot"],["learn","tLearn"]].map(([k,l])=>k==="photo"
-  ?`<button type="button" class="cam" data-photo="fruit"><span class="ib">${svg(k,28)}</span><span>${t(l)}</span></button>`
-  :`<button type="button" data-tab="${k}" ${S.tab===k&&!S.stack.length?'aria-current="page"':S.tab===k?'aria-current="true"':""}><span class="ib">${svg(k)}</span><span>${t(l)}</span></button>`).join("");
- const top=S.stack.at(-1);const key=[lg(),S.crop,S.tab,S.filter,JSON.stringify(top||"")].join("|");
+ BAT=batNow();const root=document.documentElement;root.lang=lg();root.dataset.crop=S.crop||"tomato";
+ const cc0=CROPS[S.crop||"tomato"];if(cc0&&cc0.custom){const pl=PAL[cc0.color]||PAL.red;root.style.setProperty("--acc",pl.a);root.style.setProperty("--accd",pl.d);root.style.setProperty("--accs",pl.s)}else["--acc","--accd","--accs"].forEach(v=>root.style.removeProperty(v));
+ $("demo").textContent=t("demoS");$("demo").title=t("demo");
+ $("acctbtn").innerHTML=`${svg("person",20)}<span class="nm">${t({manager:"rMgrS",super:"rSupS",worker:"rWrkS"}[S.role]||"rSupS")}</span>`;$("acctbtn").setAttribute("aria-label",t("acctBtn"));
+ $("logomk").innerHTML=fruit(S.crop||"tomato",30);
+ $("cropbtn").innerHTML=`${fruit(S.crop||"tomato",30)}<span class="nm">${esc(C().n[lg()])}</span>${svg("down",14,3).replace("<svg",'<svg class="cv"')}`;$("cropbtn").setAttribute("aria-label",t("changeCrop"));
+ $("nav").innerHTML=[["field","tField"],["prob","tProb"],["robot","tRobot"],["learn","tLearn"]].map(([k,l])=>`<button type="button" data-tab="${k}" ${S.tab===k&&!S.stack.length?'aria-current="page"':S.tab===k?'aria-current="true"':""}><span class="ib">${svg(k)}</span><span>${t(l)}</span></button>`).join("");
+ const top=S.stack.at(-1);const key=[lg(),S.crop,S.role,S.tab,S.filter,JSON.stringify(top||"")].join("|");
  const anim=key!==lastKey;lastKey=key;
  const m=$("main");m.className="wrap"+(anim?" anim "+dir:"");
- m.innerHTML=`<div class="scr">${top?(top.v==="lane"?vLane(top):top.v==="tree"?vTree(top):top.v==="issue"?vIssue(top):top.v==="prog"?vProg():top.v==="part"?vPart(top):top.v==="visit"?vVisit(top):top.v==="li"?vLI(top):top.v==="plan"?vPlan():top.v==="crop"?vCrop():""):({field:vField,prob:vProb,robot:vRobot,learn:vLearn}[S.tab]||vField)()}</div>`;
+ m.innerHTML=`<div class="scr">${top?(top.v==="lane"?vLane(top):top.v==="tree"?vTree(top):top.v==="issue"?vIssue(top):top.v==="prog"?vProg():top.v==="part"?vPart(top):top.v==="visit"?vVisit(top):top.v==="li"?vLI(top):top.v==="plan"?vPlan():top.v==="crop"?vCrop():top.v==="round"?vRound():top.v==="plans"?vPlans():top.v==="report"?vReport():""):({field:vHome,prob:vProb,robot:vRobot,learn:vLearn}[S.tab]||vHome)()}</div>`;
  if(anim)countUp();dir="tab";
  renderSheet();
  window.claude?.hot?.snapshot(()=>({...S}));
@@ -377,15 +442,12 @@ function push(o){S.stack.push(o);dir="fwd";render();scrollTo({top:0})}
 function pop(){S.stack.pop();dir="back";render();scrollTo({top:0})}
 
 /* ================= field ================= */
-function vField(){const f=F(),c=C();
+function vHome(){return S.role==="manager"?vManager():S.role==="worker"?vWorker():vField()}
+function roundCard(d){const op=openSpots(),all=F().spots;return`<button type="button" class="card tap rise" style="--d:${d};display:flex;gap:14px;align-items:center" data-push="round"><span class="ri2">${svg("person",26)}</span><span style="flex:1"><b>${t("roundCard")}</b><span class="mut" style="display:block">${all.length&&!op.length?t("roundDone"):t("spotsN",{n:op.length,f:op.reduce((a,x)=>a+x.n,0)})+"<br>"+t("roundTime",{m:roundMin(op)})}</span></span>${chev()}</button>`}
+function cropCard(d){return`<button type="button" class="card tap rise" style="--d:${d};display:flex;gap:14px;align-items:center" data-push="crop">${fruit(S.crop,46)}<span style="flex:1"><b>${t("ciTitle")}</b><span class="mut" style="display:block">${seasonTxt(info(S.crop).season)}<br>${everyTxt(info(S.crop).every)}</span></span>${chev()}</button>`}
+function heatCard(d,st=""){return`<div class="card rise heat" style="--d:${d};${st}"><span class="ri2" style="background:#fff;color:#B97A00">${svg("sun",26)}</span><span><b>${t("heatTitle")}</b><span class="sub" style="display:block;font-size:15px">${t("heatTxt")}</span></span></div>`}
+function mapHtml(){const f=F(),c=C(),mk=new Set(openSpots().map(x=>x.lane+"-"+x.tree));
  return`<style>
-.fh{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px;margin:14px 0 26px}
-@media(max-width:680px){.fh{grid-template-columns:minmax(0,1fr)}}
-.fh .card{display:flex;flex-direction:column;gap:10px}
-.prog{height:14px;border-radius:99px;background:var(--soft);overflow:hidden;margin-top:6px}.prog i{display:block;height:100%;border-radius:99px;background:var(--acc)}
-.nx{background:var(--accs);border-color:transparent;display:flex;flex-direction:column;justify-content:space-between;gap:12px}
-.nx b{font-size:26px;line-height:1.1;color:var(--accd);font-weight:900}
-.nx .f{width:58px;height:58px;animation:bob 3s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-5px) rotate(-6deg)}}
 .key{display:flex;flex-wrap:wrap;gap:6px 16px;color:var(--ink2);font-size:14px;font-weight:800;margin-bottom:12px}.key span{display:inline-flex;align-items:center;gap:6px}
 .lanes{display:grid;gap:4px}
 .ln{display:grid;grid-template-columns:5.6em minmax(0,1fr) 3em 22px;align-items:center;gap:10px;min-height:46px;padding:6px 10px;border-radius:16px;width:100%;transition:background .2s,transform .35s var(--spring)}
@@ -395,19 +457,82 @@ function vField(){const f=F(),c=C();
 .bot{box-shadow:0 0 0 3px #fff,0 0 0 5px var(--ink);position:relative;animation:pulse 1.8s ease-in-out infinite}@keyframes pulse{50%{box-shadow:0 0 0 3px #fff,0 0 0 7px var(--acc)}}
 .ln .chev{width:18px;height:18px}
 </style>
-<div class="fh">
- <button type="button" class="card tap rise" data-push="prog"><div style="display:flex;justify-content:space-between;align-items:start;gap:10px"><div class="big">${cnt(f.pct,"%")}</div>${chev()}</div>
+<div style="display:flex;justify-content:space-between;align-items:end;gap:10px;flex-wrap:wrap"><h2 style="font-size:24px">${t("map")}</h2><span class="mut">${t("tapLane")}</span></div>
+<div class="key" style="margin-top:10px"><span><i class="dot r"></i>${t("kR")}</span><span><i class="dot s"></i>${t("kS")}</span><span><i class="dot l"></i>${t("kL")}</span><span><i class="dot p"></i>${t("kP")}</span><span><i class="dot m"></i>${t("kM")}</span></div>
+<div class="lanes">${f.lanes.map((l,li)=>`<button type="button" class="ln" data-lane="${l.n}" aria-label="${esc(t("lane",{n:l.n}))}, ${Math.round(l.p/c.trees*100)}%"><b>${t("lane",{n:l.n})}</b>
+ <span class="dots" style="grid-template-columns:repeat(${c.trees},minmax(0,1fr))">${l.trees.map((x,j)=>`<i class="${x.st} pop${l.n===f.curLane&&j===f.curTree?" bot":""}${mk.has(l.n+"-"+(j+1))?" m":""}" style="--i:${li*2+j}"></i>`).join("")}</span>
+ <em>${Math.round(l.p/c.trees*100)}%</em>${chev()}</button>`).join("")}</div>`}
+function progCard(d){const f=F(),c=C();return`<button type="button" class="card tap rise" style="--d:${d}" data-push="prog"><div style="display:flex;justify-content:space-between;align-items:start;gap:10px"><div class="big">${cnt(f.pct,"%")}</div>${chev()}</div>
   <b>${t("harvested")}</b><div class="prog"><i class="grow" style="width:${f.pct}%"></i></div>
-  <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px" class="mut"><span>${t("lanesDone",{a:f.lanesDone,b:c.lanes})}</span><span>${t("ripeLeft")}: <b style="color:var(--ink)">${f.ripeLeft}</b></span></div></button>
+  <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px" class="mut"><span>${t("lanesDone",{a:f.lanesDone,b:c.lanes})}</span><span>${t("ripeLeft")}: <b style="color:var(--ink)">${f.ripeLeft}</b></span></div></button>`}
+function vField(){const f=F();
+ return`<style>
+.fh{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px;margin:14px 0 26px}
+@media(max-width:680px){.fh{grid-template-columns:minmax(0,1fr)}}
+.fh .card{display:flex;flex-direction:column;gap:10px}
+.nx{background:var(--accs);border-color:transparent;display:flex;flex-direction:column;justify-content:space-between;gap:12px}
+.nx b{font-size:26px;line-height:1.1;color:var(--accd);font-weight:900}
+.nx .f{width:52px;height:52px}
+</style>
+<div class="fh">${progCard(0)}
  <button type="button" class="card tap nx rise" style="--d:1" data-lane="${f.next}"><div style="display:flex;justify-content:space-between;align-items:start">${fruit(S.crop)}${chev()}</div><div><span class="sub">${t("pickNextWhy")}</span><br><b>${t("pickNext",{n:f.next})}</b></div></button>
 </div>
-<div class="g2" style="margin:-8px 0 28px">${planCard(2)}<button type="button" class="card tap rise" style="--d:3;display:flex;gap:14px;align-items:center" data-push="crop">${fruit(S.crop,46)}<span style="flex:1"><b>${t("ciTitle")}</b><span class="mut" style="display:block">${seasonTxt(info(S.crop).season)}<br>${everyTxt(info(S.crop).every)}</span></span>${chev()}</button></div>
-<div style="display:flex;justify-content:space-between;align-items:end;gap:10px;flex-wrap:wrap"><h2 style="font-size:24px">${t("map")}</h2><span class="mut">${t("tapLane")}</span></div>
-<div class="key" style="margin-top:10px"><span><i class="dot r"></i>${t("kR")}</span><span><i class="dot s"></i>${t("kS")}</span><span><i class="dot l"></i>${t("kL")}</span><span><i class="dot p"></i>${t("kP")}</span></div>
-<div class="lanes">${f.lanes.map((l,li)=>`<button type="button" class="ln" data-lane="${l.n}" aria-label="${esc(t("lane",{n:l.n}))}, ${Math.round(l.p/c.trees*100)}%"><b>${t("lane",{n:l.n})}</b>
- <span class="dots" style="grid-template-columns:repeat(${c.trees},minmax(0,1fr))">${l.trees.map((x,j)=>`<i class="${x.st} pop${l.n===f.curLane&&j===f.curTree?" bot":""}" style="--i:${li*2+j}"></i>`).join("")}</span>
- <em>${Math.round(l.p/c.trees*100)}%</em>${chev()}</button>`).join("")}</div>`}
-
+<div class="g2" style="margin:-8px 0 28px">${roundCard(2)}${planCard(3)}${cropCard(4)}</div>
+${mapHtml()}`}
+function vWorker(){const f=F(),op=openSpots(),all=f.spots,h=new Date().getHours(),tn=Math.min(25,Math.round(f.soonTrees*.12)),nb=nowBlock();
+ return`<style>
+.wr{background:var(--acc);color:#fff;border:0;border-radius:28px;padding:22px;display:grid;gap:10px;box-shadow:0 6px 0 var(--accd)}
+.wr .big{color:#fff}.wr .wb{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 22px;border-radius:999px;background:#fff;color:var(--accd);font-weight:900;justify-self:start}
+</style>
+<div class="ttl"><h1>${t(h<11?"goodMorning":h<17?"goodAfternoon":"goodEvening")}</h1></div>
+<button type="button" class="wr tap rise" data-push="round"><span style="font-weight:800;opacity:.9">${t("roundCard")}</span>
+ ${all.length&&!op.length?`<span class="big" style="font-size:34px">${t("roundDone")}</span>`:`<span class="big" style="font-size:clamp(30px,8vw,40px)">${t("spotsN",{n:op.length,f:op.reduce((a,x)=>a+x.n,0)})}</span><span style="font-weight:800">${t("roundTime",{m:roundMin(op)})}</span><span class="wb">${svg("person",22)} ${t("startRound")}</span>`}</button>
+<div class="g2" style="margin:16px 0 28px">
+ ${heatCard(1)}
+ <div class="card rise" style="--d:2;display:flex;gap:14px;align-items:center"><span class="ri2">${svg("field",24)}</span><span><b>${t("tmrTitle")}</b><span class="sub" style="display:block;font-size:15px">${tn>2?t("tmrYes",{n:tn,m:roundMin(Array(tn).fill({n:8}))}):t("tmrNo")}</span></span></div>
+ <button type="button" class="card tap rise" style="--d:3;display:flex;gap:16px;align-items:center" data-push="plan">${batIcon()}<span style="flex:1"><b>${t("robotNow")}: ${nb.k==="pick"?t("nowPick"):t("nowChg")}</b><span class="mut" style="display:block">${t("untilT",{t:fmtT(nb.to)})}, ${BAT}%</span></span>${chev()}</button>
+ <button type="button" class="card tap rise" style="--d:4;display:flex;gap:14px;align-items:center" data-photo="fruit"><span class="ri2">${svg("photo",24)}</span><span style="flex:1"><b>${t("addPhoto")}</b></span>${chev()}</button>
+</div>
+${mapHtml()}`}
+function vManager(){const f=F(),rf=robotToday(),hrs=Math.round(rf*3.5/3600*2)/2;
+ return`<style>.fh{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin:0 0 16px}@media(max-width:680px){.fh{grid-template-columns:minmax(0,1fr)}}.fh .card{display:flex;flex-direction:column;gap:10px}</style>
+<div class="ttl"><h1>${t("mgrTitle")}</h1></div>
+<div class="fh"><div class="card rise" style="background:var(--accs);border-color:transparent"><span class="sub">${t("mgrPicked")}</span><div class="big" style="color:var(--accd)">${cnt(rf)}</div><span class="sub">${t("mgrHours")}: <b style="color:var(--ink)">${t("mgrHoursV",{n:num(hrs)})}</b></span></div>${progCard(1)}</div>
+<div class="g2" style="margin-bottom:28px">
+ <div class="card rise" style="--d:2;display:flex;gap:14px;align-items:center"><span class="ri2">${svg("sun",24)}</span><span><b>${t("mgrNight")}</b><span class="mut" style="display:block">${t("mgrNightV",{a:NIGHT_H,b:16})}</span></span></div>
+ ${planCard(3)}
+ <button type="button" class="card tap rise" style="--d:4;display:flex;gap:14px;align-items:center" data-push="plans"><span class="ri2">${svg("coin",24)}</span><span style="flex:1"><b>${t("mgrPlan")}: ${t("mgrPlanV")}</b><span class="mut" style="display:block">${t("seePlans")}</span></span>${chev()}</button>
+ <button type="button" class="card tap rise" style="--d:5;display:flex;gap:14px;align-items:center" data-push="report"><span class="ri2">${svg("doc",24)}</span><span style="flex:1"><b>${t("trialRep")}</b><span class="mut" style="display:block">${t("trialRepV")}</span></span>${chev()}</button>
+ ${roundCard(6)}${cropCard(7)}
+</div>
+${mapHtml()}`}
+function vRound(){const sp=F().spots,dn=sp.filter(x=>S.sd[x.id]),op=sp.filter(x=>!S.sd[x.id]),gh=isGH();
+ const row=(x,i)=>{const d=!!S.sd[x.id];return`<div class="li rise sp2 ${d?"dn":""}" style="--d:${i}"><button type="button" class="ck ${d?"on":""}" data-spot="${esc(x.id)}" aria-pressed="${d}" aria-label="${esc(d?t("undo"):t("markPicked"))}">${d?`<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round"><path class="dash" d="M5 12.5l4.5 4.5L19 7"/></svg>`:""}</button>
+  <button type="button" class="tx" data-goto="${x.lane}-${x.tree}"><b>${t("where",{l:x.lane,t:x.tree})}${gh?", "+t("level",{n:x.level}):""}</b><span class="mut" style="display:block">${t("fruitN",{n:x.n})}. ${t({hidden:"rHidden",unsure:"rUnsure",reach:"rReach"}[x.why])}</span></button>${d?"":`<button type="button" class="ck2" data-photo="fruit" data-pl="${x.lane}" data-pt="${x.tree}" aria-label="${esc(t("teachPhoto"))}" title="${esc(t("teachPhoto"))}">${svg("photo",22)}</button>`}</div>`};
+ return`<style>
+.sp2{gap:12px}.sp2 .tx{flex:1;text-align:start}.sp2.dn{opacity:.55}.sp2.dn b{text-decoration:line-through}
+.ck{width:46px;height:46px;border-radius:50%;box-shadow:inset 0 0 0 3px var(--line);flex:none;display:grid;place-items:center;transition:background .25s,box-shadow .25s,transform .35s var(--spring)}
+.ck2{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;color:var(--ink2);flex:none}.ck2:hover{background:var(--soft);color:var(--acc)}
+.ck:hover{box-shadow:inset 0 0 0 3px var(--ok)}.ck:active{transform:scale(.85)}.ck.on{background:var(--ok);box-shadow:none;animation:pop .45s var(--spring)}
+.dash{stroke-dasharray:30;stroke-dashoffset:30;animation:draw .4s .05s ease forwards}@keyframes draw{to{stroke-dashoffset:0}}
+</style>
+${backBtn()}<div class="ttl"><div style="flex:1 1 260px"><h1>${t("roundTitle")}</h1><p class="sub" style="margin-top:8px">${t("roundSub")}</p></div></div>
+<div class="card rise" style="margin-bottom:16px"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><b>${t("roundLeft",{a:dn.length,b:sp.length})}</b><span class="mut">${op.length?t("roundTime",{m:roundMin(op)}):t("roundDone")}</span></div><div class="prog"><i style="width:${sp.length?dn.length/sp.length*100:100}%;transition:width .5s var(--spring)"></i></div></div>
+<div class="list">${[...op,...dn].map(row).join("")}</div>`}
+function vPlans(){const yen=n=>new Intl.NumberFormat(lg(),{style:"currency",currency:"JPY"}).format(n);
+ const P=[["pTrial","pTrialD",yen(30000),t("perMonth"),"",0],["pRent","pRentD",yen(180000),t("perMonth"),t("minMonths"),0],["pMem","pMemD",yen(150000),t("perMonth"),yen(1500000)+" "+t("perYear"),1],["pBuy","pBuyD",t("priceBuy"),t("oneTime"),t("subsidy"),0]];
+ return`${backBtn()}<div class="ttl"><div style="flex:1 1 260px"><h1>${t("plansTitle")}</h1><p class="sub" style="margin-top:8px">${t("plansSub")}</p></div></div>
+<div class="g2">${P.map(([n,d,pr,per,note,cur],i)=>`<div class="card rise" style="--d:${i};display:flex;flex-direction:column;gap:10px;${cur?"border-color:var(--acc);box-shadow:0 8px 0 var(--accs)":""}"><div style="display:flex;justify-content:space-between;gap:8px;align-items:start"><h2 style="font-size:22px">${t(n)}</h2>${cur?`<span class="pill a">${t("current")}</span>`:""}</div>
+ <p class="sub" style="font-size:15px;flex:1">${t(d)}</p><div><b style="font-size:28px;font-weight:900">${esc(pr)}</b> <span class="mut">${per}</span>${note?`<span class="mut" style="display:block">${esc(note)}</span>`:""}</div>
+ <button type="button" class="btn ${cur?"":"gh"}" data-askplan="1">${t("askPlan")}</button></div>`).join("")}</div>
+<p class="mut" style="margin-top:14px">${t("samplePrices")}</p>`}
+function vReport(){const c=C(),a=Math.max(40,c.acc[0]+2),b=Math.min(95,c.acc.at(-1)+1);
+ const st=[["repFruit",num(61600)],["repHours",t("mgrHoursV",{n:60})],["repNight",t("hours",{n:308})],["repIssues","7"]];
+ return`${backBtn()}<div class="ttl"><div style="flex:1 1 260px"><h1>${t("repTitle")}</h1><p class="sub" style="margin-top:8px">${t("repSub")}</p></div></div>
+<div class="g2">${st.map(([k,v],i)=>`<div class="card rise" style="--d:${i}"><span class="sub">${t(k)}</span><div class="big" style="font-size:clamp(36px,7vw,52px);margin-top:6px">${esc(v)}</div></div>`).join("")}</div>
+<div class="card rise" style="--d:4;margin-top:16px"><b>${t("repFound")}</b><p class="sub">${t("repFoundV",{a,b})}</p>
+ <div style="display:grid;gap:10px;margin-top:12px">${[[a,"var(--p)"],[b,"var(--acc)"]].map(([v,col],i)=>`<div style="display:grid;grid-template-columns:minmax(0,1fr) 3em;gap:10px;align-items:center"><span class="bar" style="height:16px"><i class="grow" style="--d:${i};width:${v}%;background:${col}"></i></span><b>${v}%</b></div>`).join("")}</div></div>
+<div class="card rise" style="--d:5;margin-top:16px;background:var(--accs);border-color:transparent"><b>${t("repNext")}</b><p class="sub">${t("repNextD")}</p><button type="button" class="btn" style="margin-top:12px" data-push="plans">${t("seePlans")}</button></div>`}
 function vProg(){const f=F(),c=C(),h=Math.max(.5,Math.round(f.left*4/60*2)/2);const top=[...f.lanes].filter(l=>l.r).sort((a,b)=>b.r-a.r).slice(0,5);
  return`${backBtn()}<div class="ttl"><h1>${t("prTitle")}</h1></div>
 <div class="g2"><div class="card rise"><div class="big">${cnt(f.pct,"%")}</div><p class="sub" style="margin-top:6px">${t("harvested")}</p></div>
@@ -429,7 +554,7 @@ ${backBtn()}<div class="ttl"><div style="flex:1 1 260px"><h1>${t("lane",{n:l.n})
 ${isNow?`<div class="card rise" style="background:var(--accs);border-color:transparent;margin-bottom:18px;display:flex;gap:14px;align-items:center">${svg("robot",30)}<span>${t("eta",{m:(c.trees-f.curTree)*2})}</span></div>`:""}
 <div class="g2">
  <section class="card rise" style="--d:1"><h2 style="font-size:20px;margin-bottom:12px">${t("trees")}</h2>
-  <div class="tgrid">${l.trees.map((x,j)=>`<button type="button" class="tt pop${isNow&&j===f.curTree?" now":""}" style="--i:${j*2}" data-tree="${j+1}" aria-label="${esc(t("tree",{n:j+1}))}"><span class="dot ${x.st}"></span>${j+1}</button>`).join("")}</div>
+  <div class="tgrid">${l.trees.map((x,j)=>`<button type="button" class="tt pop${isNow&&j===f.curTree?" now":""}" style="--i:${j*2}" data-tree="${j+1}" aria-label="${esc(t("tree",{n:j+1}))}"><span class="dot ${x.st}${openSpots().some(y=>y.lane===l.n&&y.tree===j+1)?" m":""}"></span>${j+1}</button>`).join("")}</div>
   <p class="mut" style="margin-top:12px">${t("tapTree")}</p></section>
  <section class="card rise" style="--d:2"><h2 style="font-size:20px">${t("ripeness")}</h2>
   ${[["r","kR"],["s","kS"],["l","kL"],["p","kP"]].map(([k,lb],i)=>`<div class="rip"><span>${t(lb)}</span><span class="bar"><i class="grow ${k}" style="--d:${i};width:${l[k]/c.trees*100}%"></i></span><b>${l[k]}</b></div>`).join("")}
@@ -457,6 +582,7 @@ ${backBtn()}<div class="ttl"><div style="flex:1 1 260px"><h1>${t("tree",{n:o.tre
  <div class="li rise" style="--d:4;margin-top:12px">${svg("robot",26)}<span style="flex:1"><b>${t("visit")}</b><span class="mut">${tr.st==="p"?t("pickedAgo",{w:ago(tr.when)}):t("notYet")}</span></span></div>
  <div class="nav2"><button type="button" class="btn gh" data-tree="${o.tree-1}" ${o.tree<=1?"disabled":""} aria-label="${t("prevTree")}">${svg("left")}</button><button type="button" class="btn gh" data-tree="${o.tree+1}" ${o.tree>=c.trees?"disabled":""} aria-label="${t("nextTree")}">${svg("chev")}</button>
  <button type="button" class="btn" style="flex:1" data-photo="fruit" data-pl="${o.lane}" data-pt="${o.tree}">${svg("photo")}<span style="white-space:normal;line-height:1.1">${t("photoTree")}</span></button></div></div></div>
+${(()=>{const sp=F().spots.filter(x=>x.lane===o.lane&&x.tree===o.tree);return sp.length?`<h2 class="sec">${t("spotsHere")}</h2><div class="list">${sp.map(x=>{const d=!!S.sd[x.id];return`<div class="li"><span style="flex:1"><b>${t("fruitN",{n:x.n})}${isGH()?", "+t("level",{n:x.level}):""}</b><span class="mut" style="display:block">${t({hidden:"rHidden",unsure:"rUnsure",reach:"rReach"}[x.why])}</span></span><button type="button" class="btn ${d?"gh":""}" data-spot="${esc(x.id)}">${d?t("undo"):t("markPicked")}</button></div>`}).join("")}</div>`:""})()}
 <h2 class="sec">${t("probsTree")}</h2>${issueList(iss,t("noneTree"))}`}
 
 /* ================= problems ================= */
@@ -505,7 +631,7 @@ ${backBtn()}
 
 /* ================= robot ================= */
 function parts(){const f=S.camsFixed;return[
- {id:"battery",l:"pBattery",st:"info",msg:"rBattery",mt:(()=>{const go=plan().B.find(b=>b.k==="go");return S.autoCharge===false||!go?t("rBatteryOff",{p:BAT}).replace(t("autoOff"),""):t("rBattery",{p:BAT,t:fmtT(go.from)})})(),rd:[["rdCharge",BAT+"%",BAT],["rdTime",remTxt()],["rdFull",t("hours",{n:6})],["rdAuto",S.autoCharge===false?t("off"):t("on")],["rdTemp","31 °C",45],["rdCycles",num(412)]]},
+ {id:"battery",l:"pBattery",st:"info",msg:"rBattery",mt:(()=>{const nb=nowBlock();return S.autoCharge===false?t("rBatteryOff",{p:BAT}):nb.k==="pick"?t("rBattery",{p:BAT,t:fmtT(nb.to)}):t("rBatteryC",{p:BAT,t:fmtT(nb.to)})})(),rd:[["rdCharge",BAT+"%",BAT],["rdTime",remTxt()],["rdFull",t("hours",{n:6})],["rdAuto",S.autoCharge===false?t("off"):t("on")],["rdTemp","31 °C",45],["rdCycles",num(412)]]},
  {id:"arms",l:"pArms",st:"tech",msg:"rArms",rd:[["rdGripL","54%",54,1],["rdGripR","96%",96],["rdPicks",num(1240)],["rdDrops","3.1%"]]},
  {id:"cams",l:"pCams",st:f?"ok":"fix",msg:"rCams",rd:[["rdAlign",f?"0.3°":"2.4°",f?6:48,!f],["rdLens",t("rdClean")],["rdLight",t("rdGood")]],note:"rdAlignG"},
  {id:"wheels",l:"pWheels",st:"ok",rd:[["rdTyres",t("rdGood")],["rdMotor","42 °C",52],["rdDist","3.8 km"]]},
@@ -542,6 +668,7 @@ function vRobot(){const ps=parts(),need=ps.filter(p=>p.st==="fix"||p.st==="tech"
 <aside class="card rise" style="--d:2"><h2 style="font-size:21px;margin-bottom:10px">${t("reqTitle")}</h2>
  ${S.visits.length?`<div class="list">${S.visits.map(v=>`<button type="button" class="li tap" data-visit="${esc(v.id)}"><span style="flex:1"><b>${esc(v.id)}</b><span class="mut">${t("pArms")}, ${ago(Date.now()-v.at)}</span></span><span class="pill y">${t("reqWait")}</span>${chev()}</button>`).join("")}</div>`:`<p class="sub">${t("reqNone")}</p>`}
  <p class="mut" style="margin-top:14px">${t("vPhotos")}: <b style="color:var(--ink)">${S.robotShots}</b></p>
+ <button type="button" class="li tap" style="margin-top:14px" data-push="plans"><span class="ri2" style="width:40px;height:40px">${svg("coin",22)}</span><b style="flex:1">${t("seePlans")}</b>${chev()}</button>
 </aside></div>`}
 
 function vPart(o){const p=parts().find(x=>x.id===o.id);if(!p)return backBtn();const [lb,pc]=STL[p.st];const visited=S.visits.length>0;
@@ -607,7 +734,15 @@ function vLearn(){const c=C(),a=c.acc,last=a.at(-1),months=[6,7,8,9,10,11],GOAL=
  <section class="card rise" style="--d:2"><h2 style="font-size:21px">${t("lnTeam")}</h2>
   <div class="big" style="margin:12px 0 4px">${cnt(c.photos+S.reports.filter(r=>r.crop===S.crop).length+S.robotShots)}</div><p class="mut" style="margin-bottom:12px">${t("lnWeek",{n:S.photosWeek})}</p>
   <p>${t("lnHow")}</p><button type="button" class="btn" style="margin-top:16px" data-photo="fruit">${svg("photo")} ${t("addPhoto")}</button></section>
-</div><p class="mut" style="margin-top:14px">${t("sample")}</p>`}
+</div>
+<div class="g2" style="margin-top:16px">
+ <section class="card rise" style="--d:3"><h2 style="font-size:21px">${t("lnRound")}</h2><div class="big" style="margin:12px 0 4px">${cnt(Math.round((100-last)*1.1))}<span style="font-size:24px"> min</span></div><p class="sub">${t("lnRoundV",{a:Math.round((100-a[0])*1.1),b:Math.round((100-last)*1.1),m:mon(months[0])})}</p>
+  <div class="bar" style="margin-top:12px;height:14px"><i class="grow" style="width:${(100-last)/(100-a[0])*100}%"></i></div></section>
+ <section class="card rise" style="--d:4"><div style="display:flex;justify-content:space-between;gap:10px;align-items:start"><h2 style="font-size:21px">${t("teach")}</h2><button type="button" class="btn gh" style="min-height:42px;padding:0 16px" data-editcrop="1">${t("editCrop")}</button></div><p class="sub" style="font-size:15px;margin-top:6px">${t("teachSub")}</p>
+  <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px;text-align:center">${[["stUnripe","hue-rotate(95deg) saturate(.8)"],["stTurning","hue-rotate(35deg)"],["stRipe","none"]].map(([k,fl],i)=>`<div class="pop" style="--i:${i*6}"><span style="display:block;filter:${fl}">${fruit(S.crop,56)}</span><b style="font-size:14px">${t(k)}</b></div>`).join("")}</div>
+  <p class="mut" style="margin-top:10px">${t("stRipe")}: ${t("sizeCm",{n:num(info(S.crop).size)})}</p></section>
+</div>
+<p class="sub" style="margin-top:16px">${t("lnMore")}</p><p class="mut" style="margin-top:8px">${t("sample")}</p>`}
 
 function vLI(o){const c=C(),i=c.iss.indexOf(o.id);if(i<0)return backBtn();const cc=cat(o.id),v=c.spot[i],got=Math.round(c.photos*(i===0?.45:i===1?.33:.22)),need=Math.max(10,Math.round((90-v)*4));
  return`${backBtn()}<div class="ihero rise" style="display:flex;gap:20px;align-items:center;margin:10px 0 22px;flex-wrap:wrap"><div style="width:120px;height:120px;border-radius:34px;background:var(--accs);display:grid;place-items:center">${fruit(S.crop,96,CAT[o.id].k)}</div>
@@ -621,9 +756,9 @@ function vLI(o){const c=C(),i=c.iss.indexOf(o.id);if(i<0)return backBtn();const 
 <p class="mut" style="margin-top:14px">${t("sample")}</p>`}
 
 /* ================= plan ================= */
-function vPlan(){const{B,P,now}=plan(),auto=S.autoCharge!==false,span=Math.max(P.at(-1)[0]-now,3600e3);
+function vPlan(){const{B,P,now,end}=plan(),auto=S.autoCharge!==false,span=end-now;
  const X=ms=>(ms-now)/span*600,Y=b=>130-Math.max(0,b)*1.2;const d=P.map(([x,y],i)=>(i?"L":"M")+X(x).toFixed(1)+" "+Y(y).toFixed(1)).join(" ");
- const lbl={pick:"blkPick",go:"blkGo",chg:"blkChg",back:"blkBack",done:"blkDone",stop:"blkStop"},ico2={pick:"arms",go:"wheels",chg:"battery",back:"wheels",done:"check",stop:"battery"};
+ const lbl={pick:"blkPick",chg:"blkChg",done:"blkDone",stop:"blkStop",round:"blkRound",heat:"blkHeat"},ico2={pick:"arms",chg:"battery",done:"check",stop:"battery",round:"person",heat:"sun"};
  const dn=B.find(b=>b.k==="done");
  return`<style>
 .sw{width:60px;height:36px;border-radius:99px;background:var(--p);position:relative;flex:none;transition:background .3s}.sw i{position:absolute;top:4px;left:4px;width:28px;height:28px;border-radius:50%;background:#fff;box-shadow:0 2px 5px rgba(0,0,0,.2);transition:transform .45s var(--spring)}
@@ -635,7 +770,7 @@ function vPlan(){const{B,P,now}=plan(),auto=S.autoCharge!==false,span=Math.max(P
 .bk{display:grid;grid-template-columns:42px minmax(0,1fr);gap:12px;padding:9px 0;position:relative}
 .bk:not(:last-child)::after{content:"";position:absolute;left:20px;top:52px;bottom:-8px;width:2.5px;background:var(--line)}
 .bi{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;background:var(--soft);color:var(--ink2)}
-.bk.pick .bi{background:var(--accs);color:var(--acc)}.bk.chg .bi{background:#E6F7EE;color:var(--ok)}.bk.done .bi{background:var(--ok);color:#fff}.bk.stop .bi{background:#FDEDEB;color:var(--warn)}
+.bk.pick .bi{background:var(--accs);color:var(--acc)}.bk.chg .bi{background:#E6F7EE;color:var(--ok)}.bk.done .bi{background:var(--ok);color:#fff}.bk.stop .bi{background:#FDEDEB;color:var(--warn)}.bk.round .bi{background:#E8F1FB;color:#2D6CB5}.bk.heat .bi{background:#FFF4DC;color:#B97A00}
 .bk.chg .bi svg{animation:chg 1.6s ease-in-out infinite}@keyframes chg{50%{transform:scale(1.18)}}
 </style>
 ${backBtn()}<div class="ttl"><div style="flex:1 1 260px"><h1>${t("planTitle")}</h1><p class="sub" style="margin-top:8px">${t("planSub")}</p></div></div>
@@ -643,11 +778,11 @@ ${backBtn()}<div class="ttl"><div style="flex:1 1 260px"><h1>${t("planTitle")}</
  <div style="display:flex;justify-content:space-between;gap:14px;align-items:center"><span><b>${t("autoCh")}</b><span class="mut" style="display:block">${auto?t("autoChD"):""}</span></span><button type="button" class="sw" role="switch" aria-checked="${auto}" data-auto="1" aria-label="${t("autoCh")}"><i></i></button></div>
  ${auto?"":`<p class="warnbox">${t("autoOff")}</p>`}
  <h2 style="font-size:19px;margin:22px 0 10px">${t("batLevel")}</h2>
- <svg viewBox="0 0 600 140" class="bg" preserveAspectRatio="none" role="img" aria-label="${esc(t("batLevel"))}"><line x1="0" x2="600" y1="${Y(LOW)}" y2="${Y(LOW)}" stroke="#E5483B" stroke-dasharray="6 6" stroke-width="1.5" vector-effect="non-scaling-stroke"/><path class="ln" pathLength="1" d="${d}" fill="none" stroke="var(--acc)" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>
+ <svg viewBox="0 0 600 140" class="bg" preserveAspectRatio="none" role="img" aria-label="${esc(t("batLevel"))}"><path class="ln" pathLength="1" d="${d}" fill="none" stroke="var(--acc)" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>
  <div class="tk">${[0,.25,.5,.75,1].map(k=>`<span>${esc(fmtT(now+span*k))}</span>`).join("")}</div>
- <div class="li" style="margin-top:16px">${batIcon()}<span><b>${BAT}%</b><span class="mut" style="display:block">${t("fullCh")} ${t("chgTime")}</span></span></div>
+ <div class="li" style="margin-top:16px">${batIcon()}<span><b>${BAT}%</b><span class="mut" style="display:block">${t("fullCh")} ${t("chgTime")} ${t("planPower")}</span></span></div>${heatCard(1,"margin-top:12px")}
 </div>
-<div class="card rise" style="--d:1">${B.map((b,i)=>`<div class="bk ${b.k} rise" style="--d:${i+1}"><span class="bi">${svg(ico2[b.k],20)}</span><span><b>${t(lbl[b.k])}</b><span class="mut" style="display:block">${esc(fmtT(b.from))}${b.to?" – "+esc(fmtT(b.to)):""}${b.k==="pick"?"<br>"+(b.a===b.b?t("aboutTrees1",{n:b.n,a:b.a}):t("aboutTrees",{n:b.n,a:b.a,b:b.b})):""}</span></span></div>`).join("")}
+<div class="card rise" style="--d:1">${B.map((b,i)=>`<div class="bk ${b.k} rise" style="--d:${i+1}"><span class="bi">${svg(ico2[b.k],20)}</span><span><b>${t(lbl[b.k])}</b><span class="mut" style="display:block">${esc(fmtT(b.from))}${b.to?" – "+esc(fmtT(b.to)):""}${b.k==="pick"?"<br>"+(b.a===b.b?t("aboutTrees1",{n:num(b.n),a:b.a}):t("aboutTrees",{n:num(b.n),a:b.a,b:b.b})):""}</span></span></div>`).join("")}
  ${dn?`<p class="pill g" style="margin-top:10px;white-space:normal">${t("finishAt",{t:esc(fmtT(dn.from))})}</p>`:""}</div></div>
 <p class="mut" style="margin-top:14px">${t("sample")}</p>`}
 
@@ -673,7 +808,7 @@ ${backBtn()}<div class="ttl" style="align-items:center">${fruit(ck,64)}<div styl
 </div>`}
 
 function fruitView(){const ek=S.ffEdit,ed=!!ek,cu=!ed||!!CROPS[ek].custom;
- const src=ed?{...CROPS[ek],...info(ek),n:CROPS[ek].n.en,v:CROPS[ek].v.en}:{n:"",v:"",color:"red",shape:"round",season:[5,7],method:"twist",every:3,lanes:6,trees:20,note:""};
+ const src=ed?{...CROPS[ek],...info(ek),n:CROPS[ek].n.en,v:CROPS[ek].v.en}:{n:"",v:"",color:"red",shape:"round",season:[5,7],method:"twist",every:3,lanes:6,trees:20,note:"",size:5,kind:"tree"};
  const opts=sel=>Array.from({length:12},(_,m)=>`<option value="${m}" ${m===+sel?"selected":""}>${esc(mon(m))}</option>`).join("");
  return`<style>
 .sw2{width:22px;height:22px;border-radius:50%;display:inline-block;margin-right:8px;box-shadow:inset 0 0 0 2px rgba(0,0,0,.08)}
@@ -689,6 +824,8 @@ ${cu?`<div class="fld" style="margin-top:18px"><label class="lb" for="ff-name">$
 <div class="fld" style="margin-top:12px"><label class="lb" for="ff-var">${t("afVar")}</label><input id="ff-var" type="text" maxlength="30" value="${esc(src.v)}" autocomplete="off"></div>
 <fieldset><legend>${t("afColor")}</legend><div class="chips">${COLK.map(c=>`<label><input type="radio" name="fcolor" id="ff-c-${c}" value="${c}" ${src.color===c?"checked":""}><span><i class="sw2" style="background:${PAL[c].f}"></i>${t("col"+cap(c))}</span></label>`).join("")}</div></fieldset>
 <fieldset><legend>${t("afShape")}</legend><div class="chips">${SHAPES.map(x=>`<label><input type="radio" name="fshape" id="ff-s-${x}" value="${x}" ${src.shape===x?"checked":""}><span>${t("sh"+cap(x))}</span></label>`).join("")}</div></fieldset>`:""}
+${cu?`<fieldset><legend>${t("afGrow")}</legend><div class="chips">${[["tree","gTree"],["gh","gGh"]].map(([v,l])=>`<label><input type="radio" name="fgrow" id="ff-g-${v}" value="${v}" ${(src.kind||"tree")===v?"checked":""}><span>${t(l)}</span></label>`).join("")}</div></fieldset>`:""}
+<div class="fld" style="margin-top:20px"><label class="lb" for="ff-size">${t("afSize2")}</label><input id="ff-size" type="number" inputmode="decimal" min="0.5" max="30" step="0.5" value="${+src.size||5}"></div>
 <fieldset><legend>${t("afSeason")}</legend><div style="display:flex;flex-wrap:wrap;gap:12px"><div class="fld" style="flex:1 1 140px"><label class="lb" for="ff-from" style="font-weight:700">${t("afFrom")}</label><select id="ff-from">${opts(src.season[0])}</select></div><div class="fld" style="flex:1 1 140px"><label class="lb" for="ff-to" style="font-weight:700">${t("afTo")}</label><select id="ff-to">${opts(src.season[1])}</select></div></div></fieldset>
 <fieldset><legend>${t("afMethod")}</legend><div class="chips">${METHODS.map(x=>`<label><input type="radio" name="fmethod" id="ff-m-${x}" value="${x}" ${src.method===x?"checked":""}><span>${t(mk(x))}</span></label>`).join("")}</div><p class="md" id="ff-mdesc">${t(mk(src.method)+"D")}</p></fieldset>
 <fieldset><legend id="ff-ev-l">${t("afEvery")}</legend><div class="stp"><button type="button" data-step="-1" aria-label="${t("fewer")}">−</button><div class="fld"><input id="ff-every" type="number" inputmode="numeric" min="1" max="30" value="${+src.every||3}" aria-labelledby="ff-ev-l"></div><button type="button" data-step="1" aria-label="${t("more")}">+</button><span class="sub" id="ff-evt">${everyTxt(+src.every||3)}</span></div></fieldset>
@@ -700,8 +837,10 @@ ${cu?`<fieldset><legend>${t("afSize")}</legend><div style="display:flex;flex-wra
 /* ================= overlays ================= */
 function renderSheet(){const o=$("over");
  if(!S.lang||S.sheet==="lang"){o.innerHTML=langView();return}
- if(S.sheet&&S.sheet!=="crop"){o.innerHTML=`<div class="over ${sheetAnim?"an":""}" data-close="1"><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sh-t">${({guide:guideView,visit:visitView,photo:photoView,fruit:fruitView}[S.sheet])()}</div></div>`;sheetAnim=false;return}
+ if(S.sheet&&!["crop","role"].includes(S.sheet)){o.innerHTML=`<div class="over ${sheetAnim?"an":""}" data-close="1"><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sh-t">${({guide:guideView,visit:visitView,photo:photoView,fruit:fruitView,acct:acctView}[S.sheet])()}</div></div>`;sheetAnim=false;return}
  if(!S.crop||S.sheet==="crop"){o.innerHTML=cropView(!S.crop);return}
+ if(!S.role||S.sheet==="role"){o.innerHTML=roleView(!S.role);return}
+ if(!S.uid){o.innerHTML=signView();setTimeout(()=>$("si-id")?.focus(),50);return}
  o.innerHTML=""}
 const obStyle=`<style>
 .ob{position:fixed;inset:0;z-index:30;background:#fff;overflow:auto;display:grid;place-items:center;padding:24px 16px}
@@ -710,7 +849,7 @@ const obStyle=`<style>
 .ob .o2{color:var(--mute);font-size:15px;font-weight:800;margin:0 0 22px}
 .ob .lb2{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:68px;margin-bottom:12px;padding:0 22px;border-radius:999px;background:#fff;font-size:22px;font-weight:900;box-shadow:0 5px 0 var(--line),inset 0 0 0 2px var(--line);transition:transform .35s var(--spring),box-shadow .2s,background .2s;animation:inU .5s var(--ease) both;animation-delay:calc(var(--d)*70ms)}
 .ob .lb2:hover{transform:translateY(-3px) rotate(-.6deg)}.ob .lb2:active{transform:translateY(4px);box-shadow:0 1px 0 var(--line),inset 0 0 0 2px var(--line)}
-.ob .lb2[aria-pressed=true]{background:var(--ink);color:#fff;box-shadow:0 5px 0 #000}
+.ob .lb2[aria-pressed=true]{background:var(--ink);color:#fff;box-shadow:0 5px 0 #000}.ob .lb2.rl{border-radius:28px;padding:14px 18px}.ob .lb2[aria-pressed=true] .ri2{background:#fff}
 .ob .lb2 small{font-size:15px;opacity:.55}
 .cg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
 .cc{display:flex;flex-direction:column;align-items:center;gap:6px;padding:18px 10px 16px;border-radius:26px;background:#fff;box-shadow:0 5px 0 var(--line),inset 0 0 0 2px var(--line);text-align:center;transition:transform .35s var(--spring),box-shadow .2s;animation:inU .5s var(--ease) both;animation-delay:calc(var(--d)*70ms)}
@@ -730,6 +869,23 @@ function cropView(first){return`${obStyle}<div class="ob" role="dialog" aria-mod
  <div class="cg">${cropKeys().map((k,i)=>`<button type="button" class="cc" style="--d:${i}" data-crop="${k}" aria-pressed="${S.crop===k}">${fruit(k,72)}<b>${esc(CROPS[k].n[lg()])}</b><span>${esc(CROPS[k].v[lg()]||"")}<br>${esc(CROPS[k].b[lg()])}</span></button>`).join("")}<button type="button" class="cc add" style="--d:${cropKeys().length}" data-addfruit="1"><span class="plus">+</span><b>${t("addFruit")}</b></button></div>
  ${first?"":`<button type="button" class="btn gh" style="margin-top:22px" data-closeob="1">${t("back")}</button>`}</div></div>`}
 
+function roleView(first){const R2=[["manager","rMgr","rMgrD","learn"],["super","rSup","rSupD","field"],["worker","rWrk","rWrkD","person"]];return`${obStyle}<div class="ob" role="dialog" aria-modal="true" aria-labelledby="ro-t"><div class="in">
+ <h1 id="ro-t">${t("roleTitle")}</h1><p class="o2">${t("roleSub")}</p>
+ ${R2.map(([k,n,d,ic2],i)=>`<button type="button" class="lb2 rl" style="--d:${i};min-height:84px;gap:14px;justify-content:flex-start;text-align:start" data-role="${k}" aria-pressed="${S.role===k}"><span class="ri2">${svg(ic2,26)}</span><span style="flex:1"><span style="display:block">${t(n)}</span><small style="display:block;font-size:14px;font-weight:700;opacity:.65;line-height:1.3">${t(d)}</small></span></button>`).join("")}
+ ${first?"":`<button type="button" class="btn gh" style="margin-top:12px" data-closeob="1">${t("back")}</button>`}</div></div>`}
+function signView(){const rn=t({manager:"rMgr",super:"rSup",worker:"rWrk"}[S.role]);return`${obStyle}<div class="ob" role="dialog" aria-modal="true" aria-labelledby="si-t"><div class="in">
+ <span class="ri2" style="width:64px;height:64px;border-radius:22px">${svg({manager:"learn",super:"field",worker:"person"}[S.role],30)}</span>
+ <h1 id="si-t">${t("signTitle")}</h1><p class="o2" style="color:var(--ink2)">${t("signAs",{r:esc(rn)})}</p>
+ <form id="siform" novalidate><div class="fld"><label class="lb" for="si-id">${t("staffId")}</label><input id="si-id" type="text" autocomplete="username" maxlength="20" placeholder="1024"></div><p class="err" id="si-err" role="alert"></p>
+ <button type="submit" class="btn" style="width:100%;margin-top:14px">${t("signBtn")}</button></form>
+ <p class="mut" style="margin-top:14px">${t("signDemo")}</p>
+ <button type="button" class="btn gh" style="margin-top:18px" data-rolepick="1">${t("back")}</button></div></div>`}
+function acctView(){return`<div class="shtop"><div><h2 id="sh-t">${t("acctTitle")}</h2><p class="sub">${t("signedAs",{id:esc(S.uid||"")})}, ${t({manager:"rMgr",super:"rSup",worker:"rWrk"}[S.role])}</p></div><button type="button" class="x" data-close="1" aria-label="${t("cancel")}">×</button></div>
+<div class="list" style="margin-top:18px">
+ <button type="button" class="li tap" data-acct="crop">${fruit(S.crop,36)}<span style="flex:1"><span class="mut">${t("cropRow")}</span><b>${esc(C().n[lg()])}</b></span>${chev()}</button>
+ <button type="button" class="li tap" data-acct="lang"><span class="ri2" style="width:36px;height:36px;border-radius:12px">${svg("globe",20)}</span><span style="flex:1"><span class="mut">${t("langRow")}</span><b>${L[lg()].name}</b></span>${chev()}</button>
+ <button type="button" class="li tap" data-acct="user"><span class="ri2" style="width:36px;height:36px;border-radius:12px">${svg("person",20)}</span><b style="flex:1">${t("switchUser")}</b>${chev()}</button>
+</div><p class="mut" style="margin-top:16px">${t("demo")}</p>`}
 function guideView(){const g=S.g,steps=[
  {txt:"g1",ok:g.park,act:`<button type="button" class="btn" data-g="park" ${g.park?"disabled":""}>${g.park?t("g1d"):t("g1b")}</button>`},
  {txt:"g2",ok:g.d2,act:`<div class="chips"><label><input type="checkbox" id="g-d2" ${g.d2?"checked":""}><span>${t("iDid")}</span></label></div>`},
@@ -755,7 +911,7 @@ ${last?`<button type="button" class="btn" data-g="finish">${t("gDone")}</button>
 function visitView(){return`<div class="shtop"><div><h2 id="sh-t">${t("vTitle")}</h2><p class="sub">${t("vSub")}</p></div><button type="button" class="x" data-close="1" aria-label="${t("cancel")}">×</button></div>
 <form id="vform">
 <fieldset><legend>${t("vProblem")}</legend><div class="li"><span class="pi" style="width:44px;height:44px;border-radius:14px;background:var(--soft);display:grid;place-items:center;flex:none">${svg("arms")}</span><span><b>${t("pArms")}</b><span class="mut">${t("rArms")}</span></span></div></fieldset>
-<fieldset><legend>${t("vPhotos")}</legend>${S.robotShots?`<p style="margin:0 0 10px"><span class="pill g">${S.robotShots} ✓</span></p>`:`<p class="mut" style="margin:0 0 10px">${t("vNoPhotos")}</p>`}
+<fieldset><legend>${t("vPhotos")}</legend>${S.robotShots?`<p style="margin:0 0 10px"><span class="pill g">${S.robotShots}</span></p>`:`<p class="mut" style="margin:0 0 10px">${t("vNoPhotos")}</p>`}
  <button type="button" class="btn gh" data-photo="robot">${svg("photo")} ${t("scanRobot")}</button></fieldset>
 <fieldset><legend>${t("vWhen")}</legend><div class="chips">${["today","tomorrow","week"].map(w=>`<label><input type="radio" name="when" id="v-${w}" value="${w}" ${(S.vwhen||"tomorrow")===w?"checked":""}><span>${t(w)}</span></label>`).join("")}</div></fieldset>
 <fieldset><legend>${t("vStopped")}</legend><div class="chips"><label><input type="radio" name="stop" id="v-yes" value="yes" ${S.vstop==="yes"?"checked":""}><span>${t("yesStop")}</span></label><label><input type="radio" name="stop" id="v-no" value="no" ${S.vstop!=="yes"?"checked":""}><span>${t("noStop")}</span></label></div></fieldset>
@@ -786,7 +942,13 @@ function readPhotoForm(){const f=$("pform");if(!f)return;S.ph.target=f.subject.v
 document.addEventListener("click",e=>{const b=e.target.closest("button,[data-close]");if(!b)return;const d=b.dataset;
  if(d.lang){const first=!S.lang;S.lang=d.lang;save("lang",d.lang);S.sheet=first||!S.crop?null:null;render();return}
  if(d.crop&&b.classList.contains("cc")){const ch=S.crop!==d.crop;S.crop=d.crop;save("crop",d.crop);S.sheet=null;if(ch){S.stack=[];S.filter="all";S.ph.lane=1;dir="tab"}render();return}
+ if(d.role&&b.classList.contains("rl")){S.role=d.role;save("role",d.role);S.uid=null;S.sheet=null;S.tab="field";S.stack=[];dir="tab";render();scrollTo({top:0});return}
  if(d.closeob){S.sheet=null;render();return}
+ if(b.id==="acctbtn"){open("acct");return}
+ if(d.acct){S.sheet=d.acct==="user"?"role":d.acct;if(d.acct==="user"){S.uid=null}render();return}
+ if(d.rolepick){S.role=null;S.sheet=null;render();return}
+ if(d.spot){if(S.sd[d.spot])delete S.sd[d.spot];else S.sd[d.spot]=1;render();if(F().spots.length&&!openSpots().length)toast(t("roundDone"));return}
+ if(d.askplan){toast(t("askT"));return}
  if(d.close!==undefined&&(b.tagName==="BUTTON"||e.target===b)){close();return}
  if(b.id==="langbtn"){S.sheet="lang";renderSheet();return}
  if(b.id==="cropbtn"){S.sheet="crop";renderSheet();return}
@@ -831,12 +993,13 @@ document.addEventListener("change",e=>{const el=e.target;
 document.addEventListener("input",e=>{if(e.target.id==="v-note")S.vnote=e.target.value;if(e.target.id==="ff-name"&&$("ff-err"))$("ff-err").textContent=""});
 document.addEventListener("submit",e=>{e.preventDefault();const f=e.target;
  if(f.id==="vform"){const id="R-"+(1041+S.visits.length);S.visits.push({id,when:f.when.value,stopped:f.stop.value,note:$("v-note").value,at:Date.now()});S.vnote="";S.vwhen=null;S.vstop=null;S.sheet=null;render();toast(t("sent"));return}
- if(f.id==="fform"){const g=id=>($(id)?.value??"").trim();const every=clamp(+g("ff-every")|0||1,1,30),season=[+g("ff-from"),+g("ff-to")],method=f.fmethod.value,note=g("ff-note").slice(0,200);const ek=S.ffEdit;
+ if(f.id==="siform"){const v=$("si-id").value.trim();if(!v){$("si-err").textContent=t("needId");return}S.uid=v.slice(0,20);save("uid",S.uid);S.sheet=null;lastKey="";render();return}
+ if(f.id==="fform"){const g=id=>($(id)?.value??"").trim();const size=clamp(parseFloat(g("ff-size"))||5,.5,30),every=clamp(+g("ff-every")|0||1,1,30),season=[+g("ff-from"),+g("ff-to")],method=f.fmethod.value,note=g("ff-note").slice(0,200);const ek=S.ffEdit;
   if(!ek||CROPS[ek].custom){const name=g("ff-name");if(!name){$("ff-err").textContent=t("afNeed");$("ff-name").focus();return}
-   const o={n:name.slice(0,30),v:g("ff-var").slice(0,30),color:f.fcolor.value,shape:f.fshape.value,lanes:clamp(+g("ff-lanes")|0||6,1,30),trees:clamp(+g("ff-trees")|0||20,4,40),season,method,every,note};
+   const o={n:name.slice(0,30),v:g("ff-var").slice(0,30),color:f.fcolor.value,shape:f.fshape.value,lanes:clamp(+g("ff-lanes")|0||6,1,30),trees:clamp(+g("ff-trees")|0||20,4,40),season,method,every,note,size,kind:f.fgrow?.value||"tree"};
    const k=ek||"c"+Date.now();S.custom[k]=o;addCustom(k,o);
    if(!ek){S.crop=k;save("crop",k);S.stack=[];S.tab="field";S.filter="all";S.ph.lane=1;dir="tab";toast(t("afSaved",{n:o.n}))}else toast(t("afUpd"))}
-  else{S.over[ek]={season,method,every,note};toast(t("afUpd"))}
+  else{S.over[ek]={season,method,every,note,size};toast(t("afUpd"))}
   saveStore();S.sheet=null;S.ffEdit=null;S.ffFrom=null;lastKey="";render();return}
  if(f.id==="pform"){readPhotoForm();if(!pending){$("ph-err").textContent=t("phNeed");return}
   if(S.ph.target==="robot"){S.robotShots++;S.photosWeek++;pending=null;S.sheet=S.phFrom==="visit"?"visit":null;S.phFrom=null;render();toast(t("phRobotSaved"));return}
@@ -844,16 +1007,16 @@ document.addEventListener("submit",e=>{e.preventDefault();const f=e.target;
   S.reports.push({id,crop:S.crop,kind:S.ph.kind,lane:S.ph.lane,tree:S.ph.tree?Math.min(Math.max(1,+S.ph.tree|0),C().trees):"",note:S.ph.note.trim(),src:"team",at:Date.now()});S.photosWeek++;
   S.sheet=null;S.phFrom=null;S.tab="prob";S.filter="all";S.stack=[];dir="tab";render();scrollTo({top:0});toast(t("phSaved"))}
 });
-document.addEventListener("keydown",e=>{if(e.key!=="Escape")return;if(S.sheet&&S.lang&&S.crop){S.sheet==="lang"||S.sheet==="crop"?(S.sheet=null,render()):close()}else if(S.stack.length)pop()});
+document.addEventListener("keydown",e=>{if(e.key!=="Escape")return;if(S.sheet&&S.lang&&S.crop){["lang","crop","role"].includes(S.sheet)?(S.sheet=null,render()):close()}else if(S.stack.length)pop()});
 
 /* ================= start ================= */
 function start(d){
  /* opened from the QR code (?new): start fresh, then drop the flag so a reload keeps the person's choices */
- try{const u=new URL(location.href);if(u.searchParams.has("new")){d={};["orchard-lang","orchard-crop","orchard-store"].forEach(k=>localStorage.removeItem(k));u.searchParams.delete("new");history.replaceState(null,"",u.pathname+u.search+u.hash)}}catch{}
+ try{const u=new URL(location.href);if(u.searchParams.has("new")){d={};["orchard-lang","orchard-crop","orchard-store","orchard-role","orchard-uid"].forEach(k=>localStorage.removeItem(k));u.searchParams.delete("new");history.replaceState(null,"",u.pathname+u.search+u.hash)}}catch{}
  if(d&&d.tab)S={...S,...d,sheet:null};
  try{const st=JSON.parse(localStorage.getItem("orchard-store")||"null");if(st&&!Object.keys(S.custom||{}).length){S.custom=st.custom||{};S.over={...st.over,...S.over};S.lastChk={...st.lastChk,...S.lastChk}}}catch{}
- S.custom=S.custom||{};S.over=S.over||{};S.lastChk=S.lastChk||{};for(const k in S.custom)addCustom(k,S.custom[k]);
- try{const l=localStorage.getItem("orchard-lang"),c=localStorage.getItem("orchard-crop");if(!S.lang&&L[l])S.lang=l;if(!S.crop&&CROPS[c])S.crop=c}catch{}
+ S.custom=S.custom||{};S.sd=S.sd||{};S.over=S.over||{};S.lastChk=S.lastChk||{};for(const k in S.custom)addCustom(k,S.custom[k]);
+ try{const l=localStorage.getItem("orchard-lang"),c=localStorage.getItem("orchard-crop");if(!S.lang&&L[l])S.lang=l;if(!S.crop&&CROPS[c])S.crop=c;const ro=localStorage.getItem("orchard-role");if(!S.role&&["manager","super","worker"].includes(ro))S.role=ro;const ui=localStorage.getItem("orchard-uid");if(!S.uid&&S.role&&ui)S.uid=ui}catch{}
  if(S.crop&&!CROPS[S.crop])S.crop=null;
  render()}
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
