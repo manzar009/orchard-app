@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Orchard robot app</title>
-<meta name="claude:search" content="A simple white mobile app for farmers who work with a fruit-picking robot. Choose a language, a crop (mini tomatoes in a greenhouse, apples, pears, oranges, peaches or cherries) and who you are (manager, supervisor or part-time worker), then see an orchard map of lanes and trees colored by ripeness, tap into a lane, a single tree and a fruit problem, follow a check round of ripe fruit the robot missed, run a robot check-up on a simple line drawing of the robot with tappable problem spots and step-by-step fixes, compare plans from a paid trial to seasonal rental, membership or buying, request a technician visit, see the robot's battery plan with auto charging, add your own fruit with its harvest season and checking schedule, and see how the robot's picking improves. Minimal, rounded and playful, like a friendly harvest tracker or field dashboard.">
+<meta name="claude:search" content="A simple white mobile app for farmers who work with a fruit-picking robot. Choose a language, a crop (mini tomatoes in a greenhouse, apples, pears, oranges, peaches or cherries) and who you are (manager, supervisor or part-time worker), then see an orchard map of lanes and trees colored by ripeness, tap into a lane, a single tree and a fruit problem, follow a check round of ripe fruit the robot missed, run a robot check-up on a simple line drawing of a rail-mounted greenhouse robot with tappable problem spots and step-by-step fixes, compare plans from a paid trial to seasonal rental, membership or buying, request a technician visit, see the robot's battery plan with auto charging, add your own fruit with its harvest season and checking schedule, and see how the robot's picking improves. Minimal, rounded and playful, like a friendly harvest tracker or field dashboard.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&family=M+PLUS+Rounded+1c:wght@500;700;800&display=swap">
@@ -379,7 +379,7 @@ const ic={
 field:'<path d="M3 6h18M3 12h18M3 18h18"/><circle cx="7" cy="6" r="1.6"/><circle cx="14" cy="12" r="1.6"/><circle cx="17" cy="18" r="1.6"/>',
 prob:'<path d="M12 21c-5 0-8-3-8-8 0-4 3-7 8-7s8 3 8 7c0 5-3 8-8 8z"/><path d="M12 6c0-2 1-3 3-4"/><circle cx="10" cy="12" r="1"/><circle cx="14" cy="15" r="1"/>',
 photo:'<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',
-robot:'<rect x="5" y="8" width="14" height="10" rx="3"/><path d="M12 8V4M9.5 13h.01M14.5 13h.01M3 13h2M19 13h2M8 21v-3M16 21v-3"/>',
+robot:'<path d="M3 21h18"/><rect x="4" y="15" width="16" height="4" rx="1"/><path d="M8 15V4M8 9l6-3 4 3"/><circle cx="18.5" cy="9.5" r="1.5"/>',
 pause:'<rect x="7" y="5" width="3.5" height="14" rx="1"/><rect x="13.5" y="5" width="3.5" height="14" rx="1"/>',learn:'<path d="M4 20V11M10 20V6M16 20v-6M21 20H3"/>',globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>',person:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-7 8-7s8 3 8 7"/>',sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/>',coin:'<circle cx="12" cy="12" r="9"/><path d="M12 6.5v11M15 9.5c0-1.4-1.3-2-3-2s-3 .7-3 2 1.3 1.8 3 2.2 3 .9 3 2.3-1.3 2-3 2-3-.6-3-2"/>',doc:'<path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h7"/>',
 chev:'<path d="M9 5l7 7-7 7"/>',left:'<path d="M15 5l-7 7 7 7"/>',down:'<path d="M5 9l7 7 7-7"/>',check:'<path d="M5 12.5l4.5 4.5L19 7"/>',
 battery:'<rect x="3" y="7" width="16" height="10" rx="2.5"/><path d="M22 10v4M6 10v4M9 10v4"/>',arms:'<path d="M4 20l5-7 4 2 5-9"/><circle cx="18" cy="6" r="2"/><path d="M4 20h6"/>',cams:'<rect x="3" y="7" width="18" height="11" rx="3"/><circle cx="9" cy="12.5" r="2.5"/><circle cx="16" cy="12.5" r="2.5"/>',wheels:'<circle cx="7" cy="16" r="4"/><circle cx="17" cy="16" r="4"/><path d="M7 16h10M5 9h14"/>',soft:'<rect x="3" y="4" width="18" height="13" rx="2.5"/><path d="M8 21h8M8 9l-2 2 2 2M16 9l2 2-2 2"/>',signal:'<path d="M4 18h.01M8 18v-4M12 18v-7M16 18v-10M20 18V5"/>'};
@@ -646,26 +646,27 @@ const rbStyle=`<style>
 .spin{width:30px;height:30px;border-radius:50%;border:3.5px solid var(--line);border-top-color:var(--acc);animation:spin .8s linear infinite;flex:none}@keyframes spin{to{transform:rotate(360deg)}}
 .dash{stroke-dasharray:30;stroke-dashoffset:30;animation:draw .5s .1s ease forwards}@keyframes draw{to{stroke-dashoffset:0}}
 </style>`;
-const LFT={cams:1,arms:1},HOT={cams:[150,91],signal:[198,40],arms:[244,136],battery:[126,190],soft:[179,190],wheels:[96,256]};
-function robotArt(ps,focus){const bw=Math.max(2,Math.round(40*BAT/100)),low=BAT<25;
+const LFT={arms:1},HOT={cams:[210,120],signal:[112,28],arms:[160,104],battery:[102,232],soft:[129,197],wheels:[90,254]};
+function robotArt(ps,focus){const bw=Math.max(2,Math.round(56*BAT/100)),low=BAT<25;
  const hs=ps.map((p,i)=>{const[x,y]=HOT[p.id],st=checking<0||i<checking?p.st:i===checking?"run":"wait";if(st==="wait")return"";if(focus&&focus!==p.id)return"";const bad=st==="fix"||st==="tech";
   return`<button type="button" class="hs ${st}${LFT[p.id]?" lft":""}" data-part="${p.id}" style="left:${(6+x/3*.88).toFixed(2)}%;top:${(6+y/3*.88).toFixed(2)}%" aria-label="${esc(t(p.l))}: ${esc(st==="ok"?t("ok"):st==="run"?t("running"):t(STL[p.st][0]))}"><i></i>${bad||(focus&&st!=="run")?`<span>${esc(t(p.l))}</span>`:""}</button>`}).join("");
  return`<div class="rbox">${checking>=0?'<span class="scan" aria-hidden="true"></span>':""}<svg viewBox="0 0 300 300" aria-hidden="true" fill="none" stroke="#1A2420" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
- <ellipse cx="150" cy="277" rx="112" ry="8" fill="#E9EDEB" stroke="none"/>
- <path d="M184 68l12-24"/><circle cx="198" cy="40" r="6" fill="#fff"/>
- <rect x="138" y="112" width="24" height="44" rx="6" fill="#fff"/>
- <rect x="110" y="66" width="80" height="50" rx="16" fill="#fff"/>
- <circle cx="134" cy="91" r="11" fill="#E8F2EC"/><circle cx="166" cy="91" r="11" fill="#E8F2EC"/><circle cx="134" cy="91" r="4" fill="#1A2420" stroke="none"/><circle cx="166" cy="91" r="4" fill="#1A2420" stroke="none"/>
- <path d="M212 170L244 136L256 104"/><circle cx="244" cy="136" r="6" fill="#fff"/>
- <circle cx="257" cy="78" r="11" fill="#E2402F" stroke="#B02E20"/><path d="M257 67v-6M253 63l4 2 4-2" stroke="#4C9A2A" stroke-width="2"/>
- <path d="M249 100c-7-6-8-18-2-26M265 100c7-6 8-18 2-26"/>
- <rect x="86" y="150" width="128" height="74" rx="18" fill="#fff"/>
- <rect x="104" y="178" width="44" height="24" rx="6" fill="#fff"/><rect x="148" y="186" width="4" height="8" rx="1.5" fill="#1A2420" stroke="none"/>
- <rect x="106" y="180" width="${bw}" height="20" rx="4" fill="${low?"#D9412E":"#F2B23A"}" stroke="none"/>
- <text x="126" y="218" text-anchor="middle" font-size="12" font-weight="800" fill="#1A2420" stroke="none" font-family="Nunito,sans-serif">${BAT}%</text>
- <rect x="160" y="174" width="38" height="32" rx="8" fill="#E8F2EC"/><path d="M168 184h16M168 190h22M168 196h10" stroke-width="2"/>
- <rect x="60" y="224" width="180" height="30" rx="15" fill="#fff"/>
- <circle cx="96" cy="256" r="16" fill="#fff"/><circle cx="96" cy="256" r="5" fill="#1A2420" stroke="none"/><circle cx="204" cy="256" r="16" fill="#fff"/><circle cx="204" cy="256" r="5" fill="#1A2420" stroke="none"/>
+ <rect x="18" y="262" width="264" height="9" rx="4.5" fill="#E9EDEB"/><path d="M40 271v10M150 271v10M260 271v10" stroke-width="2"/>
+ <path d="M102 44l10-16"/><circle cx="112" cy="28" r="3" fill="#1A2420" stroke="none"/>
+ <rect x="88" y="44" width="28" height="12" rx="4" fill="#E8F2EC"/>
+ <rect x="92" y="56" width="20" height="158" rx="3" fill="#fff"/><path d="M102 66v138" stroke-width="1.5" stroke-dasharray="4 6"/>
+ <path d="M112 126L160 104L196 120" stroke-width="10"/><path d="M112 126L160 104L196 120" stroke="#fff" stroke-width="5"/>
+ <rect x="84" y="112" width="36" height="28" rx="5" fill="#fff"/>
+ <circle cx="160" cy="104" r="7" fill="#fff"/>
+ <rect x="194" y="110" width="28" height="20" rx="4" fill="#fff"/><circle cx="210" cy="120" r="4.5" fill="#E8F2EC"/>
+ <path d="M222 114l12-6M222 126l12 6" stroke-width="2.5"/>
+ <rect x="150" y="174" width="80" height="40" rx="4" fill="#F3F5F4"/><path d="M166 178v32M182 178v32M198 178v32M214 178v32" stroke-width="1.5"/>
+ <rect x="114" y="180" width="32" height="34" rx="4" fill="#fff"/><rect x="119" y="186" width="22" height="14" rx="2" fill="#E8F2EC" stroke-width="1.5"/><path d="M121 206h8" stroke-width="2"/>
+ <rect x="56" y="214" width="188" height="30" rx="6" fill="#fff"/>
+ <rect x="70" y="222" width="62" height="18" rx="3" fill="#fff" stroke-width="2"/><rect x="132" y="227" width="3" height="8" rx="1" fill="#1A2420" stroke="none"/>
+ <rect x="73" y="225" width="${bw}" height="12" rx="2" fill="${low?"#D9412E":"#F2B23A"}" stroke="none"/>
+ <text x="190" y="234" text-anchor="middle" font-size="12" font-weight="800" fill="#1A2420" stroke="none" font-family="Nunito,sans-serif">${BAT}%</text>
+ <circle cx="90" cy="254" r="10" fill="#fff"/><circle cx="90" cy="254" r="3" fill="#1A2420" stroke="none"/><circle cx="210" cy="254" r="10" fill="#fff"/><circle cx="210" cy="254" r="3" fill="#1A2420" stroke="none"/>
  </svg>${hs}</div>`}
 const robotCss=`<style>
 .ctl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:-4px 0 14px}.ctl button{min-height:64px;border-radius:18px;background:var(--soft);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:14px;font-weight:800;color:var(--ink2);transition:background .2s,color .2s,transform .3s var(--spring)}.ctl button:active{transform:scale(.95)}.ctl button[aria-pressed=true]{background:var(--acc);color:#fff}
