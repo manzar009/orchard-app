@@ -847,7 +847,10 @@ document.addEventListener("submit",e=>{e.preventDefault();const f=e.target;
 document.addEventListener("keydown",e=>{if(e.key!=="Escape")return;if(S.sheet&&S.lang&&S.crop){S.sheet==="lang"||S.sheet==="crop"?(S.sheet=null,render()):close()}else if(S.stack.length)pop()});
 
 /* ================= start ================= */
-function start(d){if(d&&d.tab)S={...S,...d,sheet:null};
+function start(d){
+ /* opened from the QR code (?new): start fresh, then drop the flag so a reload keeps the person's choices */
+ try{const u=new URL(location.href);if(u.searchParams.has("new")){d={};["orchard-lang","orchard-crop","orchard-store"].forEach(k=>localStorage.removeItem(k));u.searchParams.delete("new");history.replaceState(null,"",u.pathname+u.search+u.hash)}}catch{}
+ if(d&&d.tab)S={...S,...d,sheet:null};
  try{const st=JSON.parse(localStorage.getItem("orchard-store")||"null");if(st&&!Object.keys(S.custom||{}).length){S.custom=st.custom||{};S.over={...st.over,...S.over};S.lastChk={...st.lastChk,...S.lastChk}}}catch{}
  S.custom=S.custom||{};S.over=S.over||{};S.lastChk=S.lastChk||{};for(const k in S.custom)addCustom(k,S.custom[k]);
  try{const l=localStorage.getItem("orchard-lang"),c=localStorage.getItem("orchard-crop");if(!S.lang&&L[l])S.lang=l;if(!S.crop&&CROPS[c])S.crop=c}catch{}
