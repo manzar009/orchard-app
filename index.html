@@ -3,6 +3,26 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+/* On a computer, show the app inside a phone, like a prototype. Phones (and the app inside the frame) skip this. */
+(function(){
+ try{
+  var u=new URL(location.href);
+  if(window.self!==window.top||u.searchParams.has("inframe")||!window.matchMedia("(min-width:700px) and (min-height:560px)").matches)return;
+  var inner=new URL(location.href);inner.searchParams.set("inframe","1");
+  if(u.searchParams.has("new")){u.searchParams.delete("new");history.replaceState(null,"",u.pathname+u.search+u.hash)}
+  window.stop();
+  document.documentElement.innerHTML='<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>HarveyBot</title>'+
+  '<style>html,body{margin:0;height:100%;background:#E3ECE7;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}'+
+  'body{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px}'+
+  '.ph{width:390px;height:min(844px,calc(100vh - 70px));border-radius:52px;background:#1F2124;padding:12px;box-shadow:0 30px 80px rgba(26,36,32,.25),inset 0 0 0 2px #3C4043;position:relative;box-sizing:content-box}'+
+  '.ph iframe{width:100%;height:100%;border:0;border-radius:40px;background:#fff;display:block}'+
+  '.cap{font-size:13px;color:#5F6368;font-weight:600;letter-spacing:.2px}</style></head>'+
+  '<body><div class="ph"><iframe title="HarveyBot app" allow="camera"></iframe></div><div class="cap">HarveyBot · prototype</div></body>';
+  document.querySelector("iframe").src=inner.pathname+inner.search+inner.hash;
+ }catch(e){}
+})();
+</script>
 <title>HarveyBot</title>
 <meta name="claude:search" content="A simple white mobile app for farmers who work with a fruit-picking robot. Choose a language, a crop (mini tomatoes in a greenhouse, apples, pears, oranges, peaches or cherries) and who you are (manager, supervisor or part-time worker), then see an orchard map of lanes and trees colored by ripeness, tap into a lane, a single tree and a fruit problem, follow a check round of ripe fruit the robot missed, run a robot check-up on a simple line drawing of a rail-mounted greenhouse robot with tappable problem spots and step-by-step fixes, compare plans from a paid trial to seasonal rental, membership or buying, request a technician visit, see the robot's battery plan with auto charging, add your own fruit with its harvest season and checking schedule, and see how the robot's picking improves. Minimal, rounded and playful, like a friendly harvest tracker or field dashboard.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
