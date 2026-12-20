@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Orchard robot app</title>
+<title>HarveyBot</title>
 <meta name="claude:search" content="A simple white mobile app for farmers who work with a fruit-picking robot. Choose a language, a crop (mini tomatoes in a greenhouse, apples, pears, oranges, peaches or cherries) and who you are (manager, supervisor or part-time worker), then see an orchard map of lanes and trees colored by ripeness, tap into a lane, a single tree and a fruit problem, follow a check round of ripe fruit the robot missed, run a robot check-up on a simple line drawing of a rail-mounted greenhouse robot with tappable problem spots and step-by-step fixes, compare plans from a paid trial to seasonal rental, membership or buying, request a technician visit, see the robot's battery plan with auto charging, add your own fruit with its harvest season and checking schedule, and see how the robot's picking improves. Minimal, rounded and playful, like a friendly harvest tracker or field dashboard.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -37,7 +37,7 @@ header .wrap{display:flex;align-items:center;gap:10px;padding-block:12px}
 </style>
 <header>
  <div class="wrap">
-  <div class="logo"><span class="mk" id="logomk"></span><span>Orchard</span><span class="pill" id="demo" style="font-size:12px;padding:3px 10px;letter-spacing:0"></span></div>
+  <div class="logo"><span class="mk" id="logomk"></span><span>HarveyBot</span><span class="pill" id="demo" style="font-size:12px;padding:3px 10px;letter-spacing:0"></span></div>
   <button class="chip" id="cropbtn" type="button"></button>
   <button class="chip lc" id="acctbtn" type="button"></button>
  </div>
@@ -134,7 +134,7 @@ const L={
 en:{name:"English",demo:"Demo with sample data. Not connected to a robot yet.",langTitle:"Choose your language",langSub:"You can change this later at the top of the screen.",cropTitle:"What are you harvesting?",cropSub:"You can switch crops any time from the top of the screen.",changeLang:"Change language",changeCrop:"Change crop",
 tField:"Field",tProb:"Problems",tPhoto:"Photo",tRobot:"Robot",tLearn:"Learning",back:"Back",
 harvested:"of the field picked",lanesDone:"{a} of {b} lanes finished",ripeLeft:"Ripe trees left",pickNext:"Pick next: lane {n}",pickNextWhy:"It has the most ripe fruit right now.",
-kR:"Ripe",kS:"Ripe in 2–3 days",kL:"Not ripe yet",kP:"Picked",lane:"Lane {n}",stDone:"Finished",stNow:"Robot is here",stTodo:"Not started",tapLane:"Tap a lane to look inside",map:"Orchard map",
+kR:"Ripe",kS:"Ripe in 2–3 days",kL:"Not ripe yet",kP:"Picked",lane:"Lane {n}",stDone:"Finished",stNow:"Robot is here",stTodo:"Not started",tapLane:"Tap a lane to look inside",map:"Farm map",
 prTitle:"Harvest progress",prFruit:"Fruit picked so far",prLeft:"Time left at this speed",prLeftV:"about {h} h",prByLane:"Picked in each lane",prRipe:"Most ripe fruit now",prRipeV:"{n} ripe trees",
 laneTrees:"{n} trees",fruitPicked:"Fruit picked",probsHere:"Problems in this lane",noneHere:"No problems found in this lane.",tapTree:"Tap a tree to see its fruit",eta:"The robot reaches the end of this lane in about {m} minutes.",ripeness:"Ripeness",trees:"Trees",
 tree:"Tree {n}",onTree:"Fruit on this tree",visit:"Robot visit",pickedAgo:"Picked {w}",notYet:"Not picked yet",probsTree:"Problems on this tree",noneTree:"No problems on this tree.",photoTree:"Take a photo of this tree",prevTree:"Previous tree",nextTree:"Next tree",fruitN:"{n} fruit",
