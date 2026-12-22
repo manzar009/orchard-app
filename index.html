@@ -156,7 +156,7 @@ legend,.lb{font-weight:900;display:block;margin-bottom:8px}
 const L={
 en:{name:"English",demo:"Demo with sample data. Not connected to a robot yet.",langTitle:"Choose your language",langSub:"You can change this later at the top of the screen.",cropTitle:"What are you harvesting?",cropSub:"You can switch crops any time from the top of the screen.",changeLang:"Change language",changeCrop:"Change crop",
 tField:"Field",tProb:"Problems",tPhoto:"Photo",tRobot:"Robot",tLearn:"Learning",back:"Back",
-harvested:"of the field picked",lanesDone:"{a} of {b} lanes finished",ripeLeft:"Ripe trees left",pickNext:"Pick next: lane {n}",pickNextWhy:"It has the most ripe fruit right now.",
+harvested:"of the field picked",lanesDone:"{a} of {b} lanes finished",ripeLeft:"Ripe trees left",nextTag:"Next",pickNext:"Pick next: lane {n}",pickNextWhy:"It has the most ripe fruit right now.",
 kR:"Ripe",kS:"Ripe in 2–3 days",kL:"Not ripe yet",kP:"Picked",lane:"Lane {n}",stDone:"Finished",stNow:"Robot is here",stTodo:"Not started",tapLane:"Tap a lane to look inside",map:"Farm map",
 prTitle:"Harvest progress",prFruit:"Fruit picked so far",prLeft:"Time left at this speed",prLeftV:"about {h} h",prByLane:"Picked in each lane",prRipe:"Most ripe fruit now",prRipeV:"{n} ripe trees",
 laneTrees:"{n} trees",fruitPicked:"Fruit picked",probsHere:"Problems in this lane",noneHere:"No problems found in this lane.",tapTree:"Tap a tree to see its fruit",eta:"The robot reaches the end of this lane in about {m} minutes.",ripeness:"Ripeness",trees:"Trees",
@@ -190,7 +190,7 @@ aboutTrees:"about {n} fruit, lanes {a} to {b}",aboutTrees1:"about {n} fruit, lan
 lane_g:"Row {n}",tree_g:"Plant {n}",where_g:"Row {l}, plant {t}",laneTrees_g:"{n} plants",trees_g:"Plants",tapTree_g:"Tap a plant to see its fruit",onTree_g:"Fruit on this plant",probsTree_g:"Problems on this plant",noneTree_g:"No problems on this plant.",photoTree_g:"Take a photo of this plant",prevTree_g:"Previous plant",nextTree_g:"Next plant",ripeLeft_g:"Ripe plants left",prRipeV_g:"{n} ripe plants",phTree_g:"Plant number",phLane_g:"Row",map_g:"Greenhouse map",tapLane_g:"Tap a row to look inside",lanesDone_g:"{a} of {b} rows finished",prByLane_g:"Picked in each row",probsHere_g:"Problems in this row",noneHere_g:"No problems found in this row.",eta_g:"The robot reaches the end of this row in about {m} minutes.",pickNext_g:"Pick next: row {n}",aboutTrees_g:"about {n} fruit, rows {a} to {b}",aboutTrees1_g:"about {n} fruit, row {a}"},
 ja:{name:"日本語",demo:"サンプルデータのデモです。まだロボットにはつながっていません。",langTitle:"言語を選んでください",langSub:"あとから画面の上で変更できます。",cropTitle:"何を収穫していますか？",cropSub:"作物は画面の上からいつでも切り替えられます。",changeLang:"言語を変更",changeCrop:"作物を変更",
 tField:"畑",tProb:"問題",tPhoto:"写真",tRobot:"ロボット",tLearn:"学習",back:"戻る",
-harvested:"畑の収穫が完了",lanesDone:"{b}列中{a}列が完了",ripeLeft:"熟した木の残り",pickNext:"次は{n}列目",pickNextWhy:"いま熟した実がいちばん多い列です。",
+harvested:"畑の収穫が完了",lanesDone:"{b}列中{a}列が完了",ripeLeft:"熟した木の残り",nextTag:"次",pickNext:"次は{n}列目",pickNextWhy:"いま熟した実がいちばん多い列です。",
 kR:"熟している",kS:"2〜3日で熟す",kL:"まだ早い",kP:"収穫済み",lane:"{n}列目",stDone:"完了",stNow:"ロボット作業中",stTodo:"未着手",tapLane:"列をタップすると中が見られます",map:"果樹園の地図",
 prTitle:"収穫の進み具合",prFruit:"これまでに収穫した実",prLeft:"このペースでの残り時間",prLeftV:"約{h}時間",prByLane:"列ごとの収穫",prRipe:"いま熟した実が多い列",prRipeV:"熟した木{n}本",
 laneTrees:"{n}本の木",fruitPicked:"収穫した実",probsHere:"この列の問題",noneHere:"この列に問題は見つかっていません。",tapTree:"木をタップすると実が見られます",eta:"ロボットはあと約{m}分でこの列の端に着きます。",ripeness:"熟し具合",trees:"木",
@@ -224,7 +224,7 @@ aboutTrees:"約{n}個（{a}〜{b}列目）",aboutTrees1:"約{n}個（{a}列目�
 tree_g:"{n}番の株",where_g:"{l}列目・{t}番の株",laneTrees_g:"{n}株",trees_g:"株",tapTree_g:"株をタップすると実が見られます",onTree_g:"この株の実",probsTree_g:"この株の問題",noneTree_g:"この株に問題はありません。",photoTree_g:"この株の写真を撮る",prevTree_g:"前の株",nextTree_g:"次の株",ripeLeft_g:"熟した株の残り",prRipeV_g:"熟した株{n}",phTree_g:"株の番号",map_g:"ハウスの地図"},
 es:{name:"Español",demo:"Demo con datos de ejemplo. Todavía no está conectada a un robot.",langTitle:"Elige tu idioma",langSub:"Puedes cambiarlo después arriba en la pantalla.",cropTitle:"¿Qué estás cosechando?",cropSub:"Puedes cambiar de cultivo cuando quieras desde arriba.",changeLang:"Cambiar idioma",changeCrop:"Cambiar cultivo",
 tField:"Campo",tProb:"Problemas",tPhoto:"Foto",tRobot:"Robot",tLearn:"Aprendizaje",back:"Atrás",
-harvested:"del campo cosechado",lanesDone:"{a} de {b} hileras terminadas",ripeLeft:"Árboles maduros pendientes",pickNext:"Cosecha ahora: hilera {n}",pickNextWhy:"Es la que tiene más fruta madura en este momento.",
+harvested:"del campo cosechado",lanesDone:"{a} de {b} hileras terminadas",ripeLeft:"Árboles maduros pendientes",nextTag:"Ahora",pickNext:"Cosecha ahora: hilera {n}",pickNextWhy:"Es la que tiene más fruta madura en este momento.",
 kR:"Madura",kS:"Madura en 2–3 días",kL:"Todavía verde",kP:"Cosechada",lane:"Hilera {n}",stDone:"Terminada",stNow:"El robot está aquí",stTodo:"Sin empezar",tapLane:"Toca una hilera para ver dentro",map:"Mapa del huerto",
 prTitle:"Avance de la cosecha",prFruit:"Fruta cosechada hasta ahora",prLeft:"Tiempo restante a este ritmo",prLeftV:"unas {h} h",prByLane:"Cosechado en cada hilera",prRipe:"Más fruta madura ahora",prRipeV:"{n} árboles maduros",
 laneTrees:"{n} árboles",fruitPicked:"Fruta cosechada",probsHere:"Problemas en esta hilera",noneHere:"No hay problemas en esta hilera.",tapTree:"Toca un árbol para ver su fruta",eta:"El robot llega al final de esta hilera en unos {m} minutos.",ripeness:"Madurez",trees:"Árboles",
@@ -258,7 +258,7 @@ aboutTrees:"unas {n} frutas, hileras {a} a {b}",aboutTrees1:"unas {n} frutas, hi
 lane_g:"Fila {n}",tree_g:"Planta {n}",where_g:"Fila {l}, planta {t}",laneTrees_g:"{n} plantas",trees_g:"Plantas",tapTree_g:"Toca una planta para ver su fruta",onTree_g:"Fruta en esta planta",probsTree_g:"Problemas en esta planta",noneTree_g:"No hay problemas en esta planta.",photoTree_g:"Tomar foto de esta planta",prevTree_g:"Planta anterior",nextTree_g:"Planta siguiente",ripeLeft_g:"Plantas maduras pendientes",prRipeV_g:"{n} plantas maduras",phTree_g:"Número de planta",phLane_g:"Fila",map_g:"Mapa del invernadero",tapLane_g:"Toca una fila para ver dentro",lanesDone_g:"{a} de {b} filas terminadas",prByLane_g:"Cosechado en cada fila",probsHere_g:"Problemas en esta fila",noneHere_g:"No hay problemas en esta fila.",eta_g:"El robot llega al final de esta fila en unos {m} minutos.",pickNext_g:"Cosecha ahora: fila {n}",aboutTrees_g:"unas {n} frutas, filas {a} a {b}",aboutTrees1_g:"unas {n} frutas, fila {a}"},
 pt:{name:"Português",demo:"Demonstração com dados de exemplo. Ainda não está ligada a um robô.",langTitle:"Escolha seu idioma",langSub:"Você pode mudar depois no topo da tela.",cropTitle:"O que você está colhendo?",cropSub:"Você pode trocar de cultura quando quiser, no topo da tela.",changeLang:"Mudar idioma",changeCrop:"Mudar cultura",
 tField:"Campo",tProb:"Problemas",tPhoto:"Foto",tRobot:"Robô",tLearn:"Aprendizado",back:"Voltar",
-harvested:"do campo colhido",lanesDone:"{a} de {b} fileiras concluídas",ripeLeft:"Árvores maduras restantes",pickNext:"Colha agora: fileira {n}",pickNextWhy:"É a que tem mais fruta madura neste momento.",
+harvested:"do campo colhido",lanesDone:"{a} de {b} fileiras concluídas",ripeLeft:"Árvores maduras restantes",nextTag:"Agora",pickNext:"Colha agora: fileira {n}",pickNextWhy:"É a que tem mais fruta madura neste momento.",
 kR:"Madura",kS:"Madura em 2–3 dias",kL:"Ainda verde",kP:"Colhida",lane:"Fileira {n}",stDone:"Concluída",stNow:"O robô está aqui",stTodo:"Não iniciada",tapLane:"Toque numa fileira para ver por dentro",map:"Mapa do pomar",
 prTitle:"Andamento da colheita",prFruit:"Frutas colhidas até agora",prLeft:"Tempo restante neste ritmo",prLeftV:"cerca de {h} h",prByLane:"Colhido em cada fileira",prRipe:"Mais fruta madura agora",prRipeV:"{n} árvores maduras",
 laneTrees:"{n} árvores",fruitPicked:"Frutas colhidas",probsHere:"Problemas nesta fileira",noneHere:"Nenhum problema nesta fileira.",tapTree:"Toque numa árvore para ver as frutas",eta:"O robô chega ao fim desta fileira em cerca de {m} minutos.",ripeness:"Maturação",trees:"Árvores",
@@ -484,29 +484,52 @@ function mapHtml(){const f=F(),c=C(),mk=new Set(openSpots().map(x=>x.lane+"-"+x.
 <div class="lanes">${f.lanes.map((l,li)=>`<button type="button" class="ln" data-lane="${l.n}" aria-label="${esc(t("lane",{n:l.n}))}, ${Math.round(l.p/c.trees*100)}%"><b>${t("lane",{n:l.n})}</b>
  <span class="dots" style="grid-template-columns:repeat(${c.trees},minmax(0,1fr))">${l.trees.map((x,j)=>`<i class="${x.st} pop${l.n===f.curLane&&j===f.curTree?" bot":""}${mk.has(l.n+"-"+(j+1))?" m":""}" style="--i:${li*2+j}"></i>`).join("")}</span>
  <em>${Math.round(l.p/c.trees*100)}%</em>${chev()}</button>`).join("")}</div>`}
+function heroHtml(){const f=F(),c=C(),mk=new Set(openSpots().map(x=>x.lane+"-"+x.tree)),nb=nowBlock();
+ return`<style>
+.hero{position:relative;background:linear-gradient(180deg,var(--accs),#fff 78%);border-radius:32px;padding:20px 18px 18px;margin:4px 0 22px;overflow:hidden}
+.hero .ht{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.hero .hp{display:block;text-align:start}.hero .hp .big{font-size:58px;color:var(--accd)}
+.hero .hp b{display:block;font-size:15px;margin-top:4px}.hero .hp .mut{display:block;margin-top:2px}
+.rchip{display:inline-flex;align-items:center;gap:8px;background:#fff;border-radius:999px;padding:8px 12px 8px 10px;font-weight:900;font-size:13px;box-shadow:0 2px 0 var(--line);white-space:nowrap}
+.rchip i{width:10px;height:10px;border-radius:50%;background:var(--acc);animation:blink 1.4s ease-in-out infinite}@keyframes blink{50%{opacity:.25}}
+.gh{position:relative;margin:16px 0 4px;background:#fff;border:2px solid var(--line);border-radius:24px;padding:14px 10px 8px}
+.gh .cols{display:flex;justify-content:space-between;gap:3px;height:clamp(230px,38vh,320px)}
+.col{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;padding:6px 0 4px;border-radius:14px;position:relative;transition:background .2s,transform .35s var(--spring)}
+.col:hover{background:var(--soft)}.col:active{transform:scale(.94)}
+.col .tr{flex:1;display:flex;flex-direction:column-reverse;justify-content:space-between;align-items:center;width:100%}
+.col .tr i{width:min(9px,60%);aspect-ratio:1;border-radius:50%}
+.col .tr i.bot{width:14px;box-shadow:0 0 0 2px #fff,0 0 0 4px var(--ink);animation:pulse 1.8s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 2px #fff,0 0 0 7px var(--acc)}}
+.col>b{font-size:12px;font-weight:900;color:var(--ink2)}
+.col.nx{background:var(--accs);box-shadow:inset 0 0 0 2px var(--acc)}.col.nx>b{color:var(--accd)}
+.col.nx::before{content:attr(data-tag);position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:var(--acc);color:#fff;font-size:11px;font-weight:900;padding:2px 8px;border-radius:999px;white-space:nowrap;z-index:1}
+.col.dn .tr{opacity:.55}
+.gh .path{position:absolute;left:14px;right:14px;bottom:30px;height:0;border-top:2px dashed var(--line)}
+.hkey{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 12px;color:var(--ink2);font-size:12px;font-weight:800;margin:10px 0 2px}.hkey span{display:inline-flex;align-items:center;gap:5px}.hkey .dot{width:9px;height:9px}
+.gobtn{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;min-height:68px;margin-top:16px;border-radius:999px;background:var(--acc);color:#fff;font-size:21px;font-weight:900;box-shadow:0 6px 0 var(--accd);transition:transform .15s,box-shadow .15s}
+.gobtn:active{transform:translateY(5px);box-shadow:0 1px 0 var(--accd)}
+.gobtn .f{width:34px;height:34px;background:#fff;border-radius:50%;padding:3px}
+.gobtn small{display:block;font-size:12px;font-weight:800;opacity:.85}
+.gobtn svg.ar{width:22px;height:22px}
+</style>
+<section class="hero rise">
+ <div class="ht"><button type="button" class="hp tap" data-push="prog"><span class="big">${cnt(f.pct,"%")}</span><b>${t("harvested")}</b><span class="mut">${t("lanesDone",{a:f.lanesDone,b:c.lanes})}</span></button>
+ <button type="button" class="rchip tap" data-push="plan"><i></i>${t("robotNow")}: ${nb.k==="pick"?t("nowPick"):t("nowChg")}<br>${t("lane",{n:f.curLane})}</button></div>
+ <div class="gh"><div class="cols">${f.lanes.map((l,li)=>`<button type="button" class="col${l.n===f.next?" nx":""}${l.p===c.trees?" dn":""}" data-lane="${l.n}" data-tag="${esc(t("nextTag"))}" aria-label="${esc(t("lane",{n:l.n}))}, ${Math.round(l.p/c.trees*100)}%"><span class="tr">${l.trees.map((x,j)=>`<i class="${x.st} pop${l.n===f.curLane&&j===f.curTree?" bot":""}${mk.has(l.n+"-"+(j+1))?" m":""}" style="--i:${li*3+(j>>1)}"></i>`).join("")}</span><b>${l.n}</b></button>`).join("")}</div></div>
+ <div class="hkey"><span><i class="dot r"></i>${t("kR")}</span><span><i class="dot s"></i>${t("kS")}</span><span><i class="dot l"></i>${t("kL")}</span><span><i class="dot p"></i>${t("kP")}</span><span><i class="dot m"></i>${t("kM")}</span><span><i class="dot" style="background:#fff;box-shadow:inset 0 0 0 3px var(--ink)"></i>${t("tRobot")}</span></div>
+ <button type="button" class="gobtn" data-lane="${f.next}">${fruit(S.crop,34)}<span>${t("pickNext",{n:f.next})}<small>${t("pickNextWhy")}</small></span>${svg("chev",22,3).replace("<svg",'<svg class="ar"')}</button>
+</section>`}
 function progCard(d){const f=F(),c=C();return`<button type="button" class="card tap rise" style="--d:${d}" data-push="prog"><div style="display:flex;justify-content:space-between;align-items:start;gap:10px"><div class="big">${cnt(f.pct,"%")}</div>${chev()}</div>
   <b>${t("harvested")}</b><div class="prog"><i class="grow" style="width:${f.pct}%"></i></div>
   <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px" class="mut"><span>${t("lanesDone",{a:f.lanesDone,b:c.lanes})}</span><span>${t("ripeLeft")}: <b style="color:var(--ink)">${f.ripeLeft}</b></span></div></button>`}
-function vField(){const f=F();
- return`<style>
-.fh{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px;margin:14px 0 26px}
-.fh{grid-template-columns:minmax(0,1fr)}
-.fh .card{display:flex;flex-direction:column;gap:10px}
-.nx{background:var(--accs);border-color:transparent;display:flex;flex-direction:column;justify-content:space-between;gap:12px}
-.nx b{font-size:26px;line-height:1.1;color:var(--accd);font-weight:900}
-.nx .f{width:52px;height:52px}
-</style>
-<div class="fh">${progCard(0)}
- <button type="button" class="card tap nx rise" style="--d:1" data-lane="${f.next}"><div style="display:flex;justify-content:space-between;align-items:start">${fruit(S.crop)}${chev()}</div><div><span class="sub">${t("pickNextWhy")}</span><br><b>${t("pickNext",{n:f.next})}</b></div></button>
-</div>
-<div class="g2" style="margin:-8px 0 28px">${roundCard(2)}${planCard(3)}${cropCard(4)}</div>
-${mapHtml()}`}
+function vField(){return`${heroHtml()}
+<div class="g2" style="margin:0 0 28px">${roundCard(1)}${planCard(2)}${cropCard(3)}</div>`}
 function vWorker(){const f=F(),op=openSpots(),all=f.spots,h=new Date().getHours(),tn=Math.min(25,Math.round(f.soonTrees*.12)),nb=nowBlock();
  return`<style>
 .wr{background:var(--acc);color:#fff;border:0;border-radius:28px;padding:22px;display:grid;gap:10px;box-shadow:0 6px 0 var(--accd)}
 .wr .big{color:#fff}.wr .wb{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 22px;border-radius:999px;background:#fff;color:var(--accd);font-weight:900;justify-self:start}
 </style>
-<div class="ttl"><h1>${t(h<11?"goodMorning":h<17?"goodAfternoon":"goodEvening")}</h1></div>
+${heroHtml()}
 <button type="button" class="wr tap rise" data-push="round"><span style="font-weight:800;opacity:.9">${t("roundCard")}</span>
  ${all.length&&!op.length?`<span class="big" style="font-size:34px">${t("roundDone")}</span>`:`<span class="big" style="font-size:30px">${t("spotsN",{n:op.length,f:op.reduce((a,x)=>a+x.n,0)})}</span><span style="font-weight:800">${t("roundTime",{m:roundMin(op)})}</span><span class="wb">${svg("person",22)} ${t("startRound")}</span>`}</button>
 <div class="g2" style="margin:16px 0 28px">
@@ -514,20 +537,18 @@ function vWorker(){const f=F(),op=openSpots(),all=f.spots,h=new Date().getHours(
  <div class="card rise" style="--d:2;display:flex;gap:14px;align-items:center"><span class="ri2">${svg("field",24)}</span><span><b>${t("tmrTitle")}</b><span class="sub" style="display:block;font-size:15px">${tn>2?t("tmrYes",{n:tn,m:roundMin(Array(tn).fill({n:8}))}):t("tmrNo")}</span></span></div>
  <button type="button" class="card tap rise" style="--d:3;display:flex;gap:16px;align-items:center" data-push="plan">${batIcon()}<span style="flex:1"><b>${t("robotNow")}: ${nb.k==="pick"?t("nowPick"):t("nowChg")}</b><span class="mut" style="display:block">${t("untilT",{t:fmtT(nb.to)})}, ${BAT}%</span></span>${chev()}</button>
  <button type="button" class="card tap rise" style="--d:4;display:flex;gap:14px;align-items:center" data-photo="fruit"><span class="ri2">${svg("photo",24)}</span><span style="flex:1"><b>${t("addPhoto")}</b></span>${chev()}</button>
-</div>
-${mapHtml()}`}
+</div>`}
 function vManager(){const f=F(),rf=robotToday(),hrs=Math.round(rf*3.5/3600*2)/2;
  return`<style>.fh{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin:0 0 16px}.fh{grid-template-columns:minmax(0,1fr)}.fh .card{display:flex;flex-direction:column;gap:10px}</style>
-<div class="ttl"><h1>${t("mgrTitle")}</h1></div>
-<div class="fh"><div class="card rise" style="background:var(--accs);border-color:transparent"><span class="sub">${t("mgrPicked")}</span><div class="big" style="color:var(--accd)">${cnt(rf)}</div><span class="sub">${t("mgrHours")}: <b style="color:var(--ink)">${t("mgrHoursV",{n:num(hrs)})}</b></span></div>${progCard(1)}</div>
+${heroHtml()}
+<div class="fh"><div class="card rise" style="background:var(--accs);border-color:transparent"><span class="sub">${t("mgrPicked")}</span><div class="big" style="color:var(--accd)">${cnt(rf)}</div><span class="sub">${t("mgrHours")}: <b style="color:var(--ink)">${t("mgrHoursV",{n:num(hrs)})}</b></span></div></div>
 <div class="g2" style="margin-bottom:28px">
  <div class="card rise" style="--d:2;display:flex;gap:14px;align-items:center"><span class="ri2">${svg("sun",24)}</span><span><b>${t("mgrNight")}</b><span class="mut" style="display:block">${t("mgrNightV",{a:NIGHT_H,b:16})}</span></span></div>
  ${planCard(3)}
  <button type="button" class="card tap rise" style="--d:4;display:flex;gap:14px;align-items:center" data-push="plans"><span class="ri2">${svg("coin",24)}</span><span style="flex:1"><b>${t("mgrPlan")}: ${t("mgrPlanV")}</b><span class="mut" style="display:block">${t("seePlans")}</span></span>${chev()}</button>
  <button type="button" class="card tap rise" style="--d:5;display:flex;gap:14px;align-items:center" data-push="report"><span class="ri2">${svg("doc",24)}</span><span style="flex:1"><b>${t("trialRep")}</b><span class="mut" style="display:block">${t("trialRepV")}</span></span>${chev()}</button>
  ${roundCard(6)}${cropCard(7)}
-</div>
-${mapHtml()}`}
+</div>`}
 function vRound(){const sp=F().spots,dn=sp.filter(x=>S.sd[x.id]),op=sp.filter(x=>!S.sd[x.id]),gh=isGH();
  const row=(x,i)=>{const d=!!S.sd[x.id];return`<div class="li rise sp2 ${d?"dn":""}" style="--d:${i}"><button type="button" class="ck ${d?"on":""}" data-spot="${esc(x.id)}" aria-pressed="${d}" aria-label="${esc(d?t("undo"):t("markPicked"))}">${d?`<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round"><path class="dash" d="M5 12.5l4.5 4.5L19 7"/></svg>`:""}</button>
   <span class="tx"><button type="button" class="tx" style="width:100%" data-goto="${x.lane}-${x.tree}"><b>${t("where",{l:x.lane,t:x.tree})}${gh?", "+t("level",{n:x.level}):""}</b><span class="mut" style="display:block">${t("fruitN",{n:x.n})}. ${t({hidden:"rHidden",unsure:"rUnsure",reach:"rReach"}[x.why])}</span></button>${d?`<span class="tq"><span class="mut">${t("teachQ")}</span><span class="tch">${["ripe","leaves","reach"].map(k=>`<button type="button" data-teach="${esc(x.id)}|${k}" aria-pressed="${S.teach[x.id]===k}">${t("t"+cap(k))}</button>`).join("")}</span></span>`:""}</span>${d?"":`<button type="button" class="ck2" data-photo="fruit" data-pl="${x.lane}" data-pt="${x.tree}" aria-label="${esc(t("teachPhoto"))}" title="${esc(t("teachPhoto"))}">${svg("photo",22)}</button>`}</div>`};
